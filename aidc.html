@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Center Load Profiles — Syed Khaleduzzaman</title>
+<meta name="description" content="Synthetic, physics-informed electrical load profiles of AI data centers: a downloadable dataset and an online generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F14; --bg-alt:#0F141B; --bg-raise:#151B23; --line:#232B36;
+    --line-soft:rgba(232,237,242,0.07); --text:#E8EDF2; --text-dim:#98A5B3; --text-faint:#5C6A78;
+    --amber:#E4A53F; --amber-dim:#8A6A34; --amber-soft:rgba(228,165,63,0.14);
+    --cyan:#5FE9D4; --cyan-soft:rgba(95,233,212,0.12); --red:#F07167;
+    --serif:'IBM Plex Serif',Georgia,'Times New Roman',serif;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--amber-soft); color:var(--text); }
+  a{ color:inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+  .grid-veil{ position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(var(--line-soft) 1px, transparent 1px),linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:42px 42px;
+    -webkit-mask-image:radial-gradient(ellipse 900px 520px at 50% 0%, black, transparent 75%);
+            mask-image:radial-gradient(ellipse 900px 520px at 50% 0%, black, transparent 75%); opacity:0.55; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1; }
+  section{ position:relative; z-index:1; }
+  .eyebrow{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); display:flex; align-items:center; gap:10px; margin:0 0 18px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--cyan); opacity:0.7; flex:none; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:600; text-wrap:balance; margin:0; }
+  p{ margin:0; }
+  .section-head{ max-width:680px; margin-bottom:40px; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,38px); line-height:1.15; }
+  .section-head .sub{ margin-top:14px; color:var(--text-dim); font-size:16px; line-height:1.65; }
+  .band{ padding:88px 0; border-top:1px solid var(--line); }
+
+  header.site-nav{ position:sticky; top:0; z-index:40; background:rgba(11,15,20,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-inner{ max-width:var(--maxw); margin:0 auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; height:58px; gap:16px; }
+  .nav-mark{ font-family:var(--mono); font-weight:600; font-size:14px; letter-spacing:0.04em; color:var(--text); text-decoration:none; display:flex; align-items:center; gap:9px; white-space:nowrap; }
+  .nav-mark .dot{ width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber); flex:none; }
+  nav.links{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; font-family:var(--mono); font-size:12px; letter-spacing:0.08em; }
+  nav.links::-webkit-scrollbar{ display:none; }
+  nav.links a{ text-decoration:none; color:var(--text-faint); text-transform:uppercase; padding:8px 12px; white-space:nowrap; border-radius:3px; transition:color .15s ease; }
+  nav.links a:hover{ color:var(--text-dim); }
+  nav.links a.active{ color:var(--amber); }
+  nav.links a.back{ color:var(--text-dim); }
+
+  .hero{ padding:76px 0 64px; }
+  .hero .eyebrow{ color:var(--amber); }
+  .hero .eyebrow::before{ background:var(--amber); }
+  .hero h1{ font-size:clamp(36px,5.6vw,58px); line-height:1.06; letter-spacing:-0.01em; margin-bottom:20px; max-width:860px; }
+  .hero .thesis{ font-family:var(--serif); font-style:italic; font-size:clamp(18px,2.1vw,22px); max-width:760px; line-height:1.5; margin-bottom:22px; }
+  .hero .thesis em{ color:var(--cyan); }
+  .hero .lede{ max-width:660px; color:var(--text-dim); font-size:16.5px; line-height:1.7; margin-bottom:32px; }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:14px; }
+  .btn{ font-family:var(--mono); font-size:13px; letter-spacing:0.05em; text-transform:uppercase; padding:13px 22px; border-radius:2px; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:transform .15s ease, border-color .15s ease, background .15s ease; border:1px solid transparent; cursor:pointer; background:none; color:var(--text); }
+  .btn-primary{ background:var(--amber); color:#181104; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-1px); background:#EFB458; }
+  .btn-primary:disabled{ background:var(--amber-dim); color:#2a2418; cursor:not-allowed; transform:none; }
+  .btn-ghost{ border-color:var(--line); }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); transform:translateY(-1px); }
+  .btn-sm{ padding:8px 12px; font-size:11.5px; }
+
+  .facts{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:56px; }
+  .fact{ background:var(--bg-alt); padding:22px 20px; }
+  .fact .num{ font-family:var(--serif); font-size:clamp(22px,2.6vw,30px); color:var(--amber); line-height:1.1; margin-bottom:8px; }
+  .fact .cap{ font-family:var(--mono); font-size:11.5px; color:var(--text-dim); line-height:1.5; }
+  @media (max-width:760px){ .facts{ grid-template-columns:repeat(2,1fr); } }
+
+  .model-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .model-card{ background:var(--bg-alt); padding:26px 24px; display:flex; flex-direction:column; gap:10px; }
+  .model-card .tag{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); }
+  .model-card h3{ font-size:18px; }
+  .model-card p{ color:var(--text-dim); font-size:14.5px; line-height:1.65; }
+  @media (max-width:860px){ .model-grid{ grid-template-columns:1fr; } }
+
+  /* dataset */
+  .filters{ display:flex; flex-wrap:wrap; gap:14px 20px; align-items:end; margin-bottom:26px; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label, .field .lbl{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint); }
+  select, input[type=number], input[type=text]{
+    background:var(--bg-alt); color:var(--text); border:1px solid var(--line); border-radius:2px;
+    padding:9px 11px; font-family:var(--mono); font-size:13.5px; min-width:0; width:100%; }
+  select:hover, input:hover{ border-color:#34404f; }
+  .count{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-left:auto; align-self:center; }
+  .ds-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
+  @media (max-width:960px){ .ds-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .ds-grid{ grid-template-columns:1fr; } }
+  .ds-card{ border:1px solid var(--line); background:var(--bg-alt); display:flex; flex-direction:column; }
+  .ds-head{ padding:16px 18px 6px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .ds-name{ font-family:var(--serif); font-weight:600; font-size:16.5px; }
+  .ds-size{ font-family:var(--mono); font-size:13px; color:var(--amber); white-space:nowrap; }
+  .ds-spark{ padding:4px 12px 0; }
+  .ds-spark svg{ width:100%; height:64px; display:block; }
+  .ds-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:8px 18px 12px; font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+  .ds-stats b{ display:block; color:var(--text); font-weight:500; font-size:13px; }
+  .ds-card details{ border-top:1px solid var(--line); }
+  .ds-card summary{ cursor:pointer; list-style:none; padding:10px 18px; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan); }
+  .ds-card summary::-webkit-details-marker{ display:none; }
+  .ds-card summary::before{ content:"+ "; }
+  .ds-card details[open] summary::before{ content:"− "; }
+  .spec{ padding:0 18px 12px; font-size:13px; color:var(--text-dim); }
+  .spec dl{ display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0; }
+  .spec dt{ font-family:var(--mono); font-size:11px; color:var(--text-faint); padding-top:2px; }
+  .spec dd{ margin:0; }
+  .spec .desc{ margin-bottom:10px; line-height:1.55; }
+  .ds-foot{ border-top:1px solid var(--line); padding:12px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; }
+  .ds-foot .meta{ font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+  .ds-foot a{ text-decoration:none; }
+
+  /* columns table */
+  table.cols{ width:100%; border-collapse:collapse; font-size:14px; }
+  table.cols td{ border-bottom:1px solid var(--line); padding:9px 10px; vertical-align:top; color:var(--text-dim); }
+  table.cols td:first-child{ font-family:var(--mono); font-size:12.5px; color:var(--text); white-space:nowrap; width:1%; }
+
+  /* generator */
+  .gen-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:start; }
+  @media (max-width:900px){ .gen-grid{ grid-template-columns:1fr; } }
+  .panel{ border:1px solid var(--line); background:var(--bg-alt); padding:24px; }
+  .panel h3{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); font-weight:500; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  .form-row{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px 16px; margin-bottom:14px; }
+  .form-row.three{ grid-template-columns:repeat(3,1fr); }
+  .form-row.four{ grid-template-columns:repeat(4,1fr); }
+  @media (max-width:520px){ .form-row, .form-row.three, .form-row.four{ grid-template-columns:1fr 1fr; } }
+  .hint{ font-size:12.5px; color:var(--text-faint); line-height:1.5; margin-top:2px; }
+  .sc-desc{ font-size:13.5px; color:var(--text-dim); line-height:1.55; margin:-4px 0 16px; min-height:2.6em; }
+  details.adv{ border-top:1px solid var(--line); margin-top:6px; }
+  details.adv > summary{ cursor:pointer; list-style:none; padding:14px 0; font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan); }
+  details.adv > summary::-webkit-details-marker{ display:none; }
+  details.adv > summary::before{ content:"+ "; }
+  details.adv[open] > summary::before{ content:"− "; }
+  .check{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text-dim); margin:4px 0 12px; }
+  .check input{ width:16px; height:16px; accent-color:var(--amber); }
+  .dips-table{ width:100%; border-collapse:collapse; margin-bottom:8px; }
+  .dips-table th{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-faint); font-weight:500; text-align:left; padding:4px 6px; }
+  .dips-table td{ padding:3px 4px; }
+  .x-btn{ background:none; border:1px solid var(--line); color:var(--text-faint); width:32px; height:34px; cursor:pointer; border-radius:2px; }
+  .x-btn:hover{ color:var(--red); border-color:var(--red); }
+  .outputs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  @media (max-width:520px){ .outputs{ grid-template-columns:1fr; } }
+  .opt{ border:1px solid var(--line); padding:12px 14px; cursor:pointer; display:flex; gap:10px; align-items:flex-start; background:var(--bg); }
+  .opt:hover{ border-color:#34404f; }
+  .opt input{ margin-top:4px; accent-color:var(--amber); }
+  .opt b{ display:block; font-family:var(--mono); font-size:12.5px; font-weight:500; color:var(--text); }
+  .opt span{ font-size:12.5px; color:var(--text-faint); line-height:1.45; }
+  .opt:has(input:checked){ border-color:var(--amber-dim); background:var(--amber-soft); }
+  .est{ font-family:var(--mono); font-size:12px; color:var(--text-dim); margin:4px 0 16px; }
+  .est.bad{ color:var(--red); }
+  .status{ font-family:var(--mono); font-size:12.5px; color:var(--text-dim); min-height:1.6em; margin-top:14px; }
+  .status.err{ color:var(--red); }
+  .result-empty{ color:var(--text-faint); font-size:14.5px; line-height:1.65; }
+  .chart svg{ width:100%; height:auto; display:block; }
+  .res-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:16px 0; }
+  .res-stats div{ background:var(--bg); padding:12px 14px; font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+  .res-stats b{ display:block; color:var(--amber); font-family:var(--serif); font-size:20px; font-weight:500; margin-top:2px; }
+  .notice{ border:1px dashed var(--amber-dim); padding:14px 16px; font-size:14px; color:var(--text-dim); margin-bottom:18px; }
+  .spinner{ display:inline-block; width:12px; height:12px; border:2px solid var(--line); border-top-color:var(--amber); border-radius:50%; animation:spin .8s linear infinite; vertical-align:-2px; margin-right:8px; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .cite{ border:1px solid var(--line); background:var(--bg-alt); padding:22px 24px; font-size:15px; color:var(--text-dim); line-height:1.7; }
+  .cite strong{ color:var(--text); }
+  .cite pre{ font-family:var(--mono); font-size:12px; color:var(--text-dim); background:var(--bg); border:1px solid var(--line); padding:14px; overflow-x:auto; margin:16px 0 0; white-space:pre-wrap; }
+  .fine{ font-size:13.5px; color:var(--text-faint); line-height:1.65; margin-top:18px; max-width:760px; }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0 40px; position:relative; z-index:1; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .footer-inner p{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+  @media (max-width:600px){ .band{ padding:60px 0; } .wrap,.nav-inner{ padding:0 18px; } }
+</style>
+</head>
+<body>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-mark"><span class="dot"></span>S. KHALEDUZZAMAN</a>
+    <nav class="links" id="siteNav" aria-label="Page sections">
+      <a href="#model" data-target="model">Model</a>
+      <a href="#dataset" data-target="dataset">Dataset</a>
+      <a href="#generator" data-target="generator">Generator</a>
+      <a href="#columns" data-target="columns">Columns</a>
+      <a href="#cite" data-target="cite">Cite</a>
+      <a href="index.html" class="back">← Main site</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Research Tool — AI Data Center Load Profiles</p>
+      <h1>Synthetic load profiles of AI data centers, from the GPU up</h1>
+      <p class="thesis">Second-by-second electrical demand of training and inference sites, for <em>grid, storage and real-time HIL studies.</em></p>
+      <p class="lede">Each profile is built bottom-up from GPU servers and the jobs running on them, through cooling and the electrical chain, to the power drawn at the point of interconnection. Download a ready-made profile, or generate one for the site you are studying.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#dataset">Browse the dataset</a>
+        <a class="btn btn-ghost" href="#generator">Generate a profile</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="num">6</div><div class="cap">Site types, from frontier training to multi-tenant research</div></div>
+        <div class="fact"><div class="num">1–1000&nbsp;MW</div><div class="cap">Facility size, sized bottom-up from 8-GPU servers</div></div>
+        <div class="fact"><div class="num">0.1&nbsp;s</div><div class="cap">Finest time step; up to 24 h per profile</div></div>
+        <div class="fact"><div class="num">Labelled</div><div class="cap">Cooling faults, maintenance, job failures and grid transfers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="model">
+    <div class="wrap">
+      <p class="eyebrow">01 — What is modelled</p>
+      <div class="section-head">
+        <h2>Workload, facility and grid, in one chain</h2>
+        <p class="sub">The profiles are calibrated against published measurements of GPU servers, production AI clusters and real grid events. Each check, and where the model falls short, is documented with the method.</p>
+      </div>
+      <div class="model-grid">
+        <div class="model-card"><span class="tag">Workload</span><h3>Jobs on GPU servers</h3><p>Large synchronous training jobs with iterations, checkpoints, failures and restarts; inference fleets that follow daily traffic with bursts and surges; research and fine-tune partitions with a measured job mix and queueing.</p></div>
+        <div class="model-card"><span class="tag">Facility</span><h3>Cooling and electrical chain</h3><p>Staged chillers with ambient-dependent efficiency and economiser, pumps and fans, UPS and transformer losses, and reactive power by component. Liquid, air and degraded cooling, with cooling faults and maintenance.</p></div>
+        <div class="model-card"><span class="tag">Grid</span><h3>Voltage ride-through</h3><p>Voltage dips at the point of interconnection can move the site to backup power and back, as seen in real data-center load-loss events. Optional battery storage limits the grid-side ramp rate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="dataset">
+    <div class="wrap">
+      <p class="eyebrow">02 — Dataset</p>
+      <div class="section-head">
+        <h2>Preloaded profiles</h2>
+        <p class="sub">Six site types at four sizes. Every file is 24 hours at a 1-second step, starting at midnight, as a gzipped CSV. Open “Specifications” on a card for the exact inputs used to generate it.</p>
+      </div>
+      <div class="filters">
+        <div class="field"><label for="fScenario">Site type</label><select id="fScenario"><option value="">All</option></select></div>
+        <div class="field"><label for="fSize">Facility size</label><select id="fSize"><option value="">All</option></select></div>
+        <div class="count" id="dsCount" aria-live="polite"></div>
+      </div>
+      <div class="ds-grid" id="dsGrid"><p class="result-empty">Loading the dataset index…</p></div>
+      <p class="fine">Curve on each card: grid power over the day (5-minute mean, with the 5-minute range shaded). Column definitions are under <a href="#columns">Columns</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" id="generator">
+    <div class="wrap">
+      <p class="eyebrow">03 — Generator</p>
+      <div class="section-head">
+        <h2>Generate a custom profile</h2>
+        <p class="sub">Choose the site, size and time window, and download the CSV. Profiles are generated on request and are not stored.</p>
+      </div>
+      <div id="apiNotice" class="notice" hidden>The online generator is being set up and will be available shortly. The preloaded dataset above is available now.</div>
+      <div class="gen-grid">
+        <form class="panel" id="genForm" novalidate>
+          <h3>Inputs</h3>
+          <div class="field" style="margin-bottom:10px;"><label for="gScenario">Site type</label><select id="gScenario"></select></div>
+          <p class="sc-desc" id="gScDesc"></p>
+          <div class="form-row three">
+            <div class="field"><label for="gSize">Size (MW)</label><input id="gSize" type="number" min="1" max="1000" step="any" value="50"></div>
+            <div class="field"><label for="gHours">Duration (h)</label><input id="gHours" type="number" min="0.05" max="24" step="any" value="24"></div>
+            <div class="field"><label for="gDt">Time step</label><select id="gDt"></select></div>
+          </div>
+          <div class="form-row three">
+            <div class="field"><label for="gStart">Start hour</label><input id="gStart" type="number" min="0" max="23.99" step="any" value="0"></div>
+            <div class="field"><label for="gSeed">Random seed</label><input id="gSeed" type="number" min="0" max="9999" step="1" value="0"></div>
+            <div class="field"><label for="gCooling">Cooling</label>
+              <select id="gCooling"><option value="">Site default</option><option value="liquid">Liquid</option><option value="air">Air</option><option value="degraded">Degraded</option></select></div>
+          </div>
+          <p class="hint" style="margin:-4px 0 12px;">Size is the facility's total grid capacity. Start hour is local time at the first sample, which sets where the daily traffic and temperature cycles begin. Same inputs and seed give the same profile.</p>
+
+          <details class="adv" id="advanced">
+            <summary>Advanced settings</summary>
+            <div class="form-row">
+              <div class="field"><label for="gPue">Design PUE</label><input id="gPue" type="number" min="1.03" max="2" step="0.01" placeholder="site default"></div>
+              <div class="field"><label for="gFail">Job failure rate ×</label><input id="gFail" type="number" min="0" max="10" step="0.1" placeholder="1 (measured rate)"></div>
+            </div>
+            <div class="field" style="margin-bottom:6px;"><span class="lbl">Workload mix by servers (shares, sum to 1)</span></div>
+            <label class="check"><input type="checkbox" id="gMixDefault" checked> Use the site type's mix</label>
+            <div class="form-row four" id="mixRow">
+              <div class="field"><label for="mFrontier">Frontier</label><input id="mFrontier" type="number" min="0" max="1" step="0.05"></div>
+              <div class="field"><label for="mInference">Inference</label><input id="mInference" type="number" min="0" max="1" step="0.05"></div>
+              <div class="field"><label for="mResearch">Research</label><input id="mResearch" type="number" min="0" max="1" step="0.05"></div>
+              <div class="field"><label for="mFinetune">Fine-tune</label><input id="mFinetune" type="number" min="0" max="1" step="0.05"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="gBess">BESS ramp limit (MW/s)</label><input id="gBess" type="number" min="0.01" max="1000" step="any" placeholder="none"></div>
+              <div class="field"><label for="gDipsDay">Random voltage dips per day</label><input id="gDipsDay" type="number" min="0" max="50" step="any" value="0"></div>
+            </div>
+            <label class="check"><input type="checkbox" id="gRide" checked> Site transfers to backup when a dip is outside its ride-through tolerance</label>
+            <div class="field"><span class="lbl">Scheduled voltage dips at the point of interconnection</span></div>
+            <table class="dips-table" id="dipsTable" aria-label="Voltage dips">
+              <thead><tr><th>Start (s)</th><th>Voltage (pu)</th><th>Duration (s)</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <button type="button" class="btn btn-ghost btn-sm" id="addDip">+ Add dip</button>
+            <p class="hint" style="margin:10px 0 14px;">Example: start 3600, voltage 0.3, duration 0.075 is a 4.5-cycle fault one hour in. Up to 10 dips.</p>
+          </details>
+
+          <div class="field" style="margin:16px 0 8px;"><span class="lbl">Output file</span></div>
+          <div class="outputs" role="radiogroup" aria-label="Output file">
+            <label class="opt"><input type="radio" name="gOut" value="compact" checked><div><b>Standard</b><span>Grid P and Q, IT by workload, cooling, labels (14 columns)</span></div></label>
+            <label class="opt"><input type="radio" name="gOut" value="full"><div><b>Full detail</b><span>Every component, BESS, temperature, chillers on, event flags (30 columns)</span></div></label>
+            <label class="opt"><input type="radio" name="gOut" value="hil"><div><b>HIL playback</b><span>P, Q in MW and per unit on facility base, for a real-time simulator</span></div></label>
+            <label class="opt"><input type="radio" name="gOut" value="demand"><div><b>Demand schedule</b><span>What each part of the site wants to draw, with no grid events</span></div></label>
+          </div>
+          <p class="est" id="gEst" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary" id="gBtn">Generate CSV</button>
+          <p class="status" id="gStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="panel" id="resultPanel" aria-live="polite">
+          <h3>Result</h3>
+          <div id="resultBody"><p class="result-empty">Your profile will appear here: a plot of grid power, the main numbers, and the download link. Generating 24 hours of a 150 MW site takes about 10 seconds; the first request after a quiet period can take up to a minute while the server starts.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="columns">
+    <div class="wrap">
+      <p class="eyebrow">04 — Columns</p>
+      <div class="section-head">
+        <h2>What is in each file</h2>
+        <p class="sub">Power in MW, reactive power in MVAr, one row per time step. Each row is the average over its interval, which starts at <code>time_s</code>.</p>
+      </div>
+      <table class="cols" id="colsTable"><tbody></tbody></table>
+      <p class="fine">HIL playback files have <code>time_s, P_MW, Q_MVAr, P_pu, Q_pu, S_MVA, PF, V_pu_applied</code>, with per-unit values on the facility's MVA rating. Demand schedules have <code>time_s, D_ups_MW, D_chiller_MW, D_pumps_MW, D_fans_MW, D_misc_MW, D_xfmr_loss_MW</code>: the power each part of the site would draw at nominal voltage, for driving a grid-responsive load model in a real-time simulator.</p>
+    </div>
+  </section>
+
+  <section class="band" id="cite">
+    <div class="wrap">
+      <p class="eyebrow">05 — Cite</p>
+      <div class="section-head">
+        <h2>Using these profiles</h2>
+      </div>
+      <div class="cite">
+        <p>If these profiles support your work, please cite:</p>
+        <p style="margin-top:10px;"><strong>S. Khaleduzzaman and A. Srivastava,</strong> “Physics-Informed Dynamic Load Modeling of AI Data Centers and Analyzing Real-Time Grid Impact,” <em>2026 IEEE Industry Applications Society Annual Meeting</em> (accepted).</p>
+        <pre>@inproceedings{khaleduzzaman2026aidc,
+  author    = {Khaleduzzaman, Syed and Srivastava, Anurag},
+  title     = {Physics-Informed Dynamic Load Modeling of AI Data Centers
+               and Analyzing Real-Time Grid Impact},
+  booktitle = {2026 IEEE Industry Applications Society Annual Meeting},
+  year      = {2026}
+}</pre>
+      </div>
+      <p class="fine">These are synthetic profiles. They are calibrated to published measurements but do not reproduce any specific facility. Questions or a profile you need that the generator cannot make: <a href="mailto:sk00082@mix.wvu.edu">sk00082@mix.wvu.edu</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Syed Khaleduzzaman</p>
+    <p>Smart Grid Resiliency &amp; Analytics Lab · West Virginia University</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- settings ---------- */
+const API_URL = "";            // e.g. "https://aidc-api-xxxxx.a.run.app" once deployed
+const DATA_DIR = "aidc/data/";
+const DT_CHOICES = [0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60];
+const MAX_ROWS = {compact: 500000, full: 200000, hil: 500000, demand: 500000};
+const SC = {
+  frontier_training: {label: "Frontier training", desc: "One very large synchronous pretraining job across almost all servers, with checkpoints, failures and restarts.", mix: {frontier: .95, research: .05}, pue: 1.20, cooling: "liquid"},
+  inference_dominant: {label: "Inference dominant", desc: "A serving fleet following daily traffic, with bursts and surges, plus some fine-tuning and research.", mix: {inference: .85, finetune: .10, research: .05}, pue: 1.25, cooling: "liquid"},
+  mixed_workload: {label: "Mixed workload", desc: "A large training job, an inference fleet, research and fine-tune partitions sharing one site.", mix: {frontier: .45, inference: .35, research: .15, finetune: .05}, pue: 1.25, cooling: "liquid"},
+  research_cluster: {label: "Research cluster", desc: "A multi-tenant cluster running many small jobs, using a measured production job mix.", mix: {research: .85, finetune: .15}, pue: 1.35, cooling: "air"},
+  stressed_faulty: {label: "Stressed / faulty", desc: "The mixed site with degraded cooling and three times the job-failure and maintenance rates.", mix: {frontier: .45, inference: .35, research: .15, finetune: .05}, pue: 1.40, cooling: "degraded"},
+  hybrid_hil: {label: "Hybrid (HIL study)", desc: "40 % training, 55 % inference and 5 % fine-tuning by servers: the mix used in our hardware-in-the-loop studies.", mix: {frontier: .40, inference: .55, finetune: .05}, pue: 1.30, cooling: "liquid"}
+};
+const PARTS = ["frontier", "inference", "research", "finetune"];
+const $ = id => document.getElementById(id);
+const fmtMB = b => (b / 1e6).toFixed(1) + " MB";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ---------- chart (SVG) ---------- */
+function chart(prev, opts) {
+  const W = opts.w || 600, H = opts.h || 220, padL = opts.axes ? 44 : 2, padR = opts.axes ? 22 : 2, padT = 8, padB = opts.axes ? 26 : 2;
+  const n = prev.mean.length;
+  let lo = Math.min(...prev.min), hi = Math.max(...prev.max);
+  const nonneg = lo >= 0;
+  if (opts.zero) lo = 0;
+  if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
+  const span = hi - lo; hi += 0.06 * span; if (!opts.zero) lo -= 0.06 * span; if (nonneg && lo < 0) lo = 0;
+  const x = i => padL + (W - padL - padR) * (n === 1 ? 0 : i / (n - 1));
+  const y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+  let band = "M" + prev.max.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L");
+  band += "L" + prev.min.map((v, i) => [i, v]).reverse().map(([i, v]) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L") + "Z";
+  const line = "M" + prev.mean.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L");
+  let ax = "";
+  if (opts.axes) {
+    const ticks = 4, tSpan = n * prev.dt_s;
+    for (let k = 0; k <= ticks; k++) {
+      const v = lo + (hi - lo) * k / ticks, yy = y(v);
+      ax += `<line x1="${padL}" x2="${W - padR}" y1="${yy}" y2="${yy}" stroke="#232B36" stroke-width="1"/>`;
+      ax += `<text x="${padL - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#5C6A78" font-family="IBM Plex Mono, monospace">${v.toFixed(v >= 100 ? 0 : 1)}</text>`;
+    }
+    const unit = tSpan >= 7200 ? 3600 : 60, uLab = unit === 3600 ? "h" : "min";
+    const step = Math.max(1, Math.ceil(tSpan / unit / 6));
+    for (let t = 0; t <= tSpan / unit + 1e-9; t += step) {
+      const xx = padL + (W - padL - padR) * (t * unit / tSpan);
+      ax += `<text x="${xx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#5C6A78" font-family="IBM Plex Mono, monospace">${t}${uLab}</text>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${opts.axes ? "xMidYMid meet" : "none"}" role="img" aria-label="${esc(opts.label || "grid power over time")}">${ax}<path d="${band}" fill="rgba(228,165,63,0.16)"/><path d="${line}" fill="none" stroke="#E4A53F" stroke-width="${opts.axes ? 1.6 : 1.3}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+/* ---------- dataset ---------- */
+let MAN = null;
+function mixText(m) {
+  return Object.entries(m).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(", ");
+}
+function renderDataset() {
+  const fs = $("fScenario").value, fz = $("fSize").value;
+  const items = MAN.profiles.filter(p => (!fs || p.scenario === fs) && (!fz || String(p.facility_mw) === fz));
+  $("dsCount").textContent = `${items.length} of ${MAN.profiles.length} profiles`;
+  $("dsGrid").innerHTML = items.map(p => {
+    const sc = SC[p.scenario] || {label: p.scenario, desc: p.description};
+    const s = p.stats;
+    return `<article class="ds-card">
+      <div class="ds-head"><span class="ds-name">${esc(sc.label)}</span><span class="ds-size">${p.facility_mw} MW</span></div>
+      <div class="ds-spark">${chart(p.preview, {w: 300, h: 64, label: `Grid power over 24 h, ${sc.label}, ${p.facility_mw} MW`})}</div>
+      <div class="ds-stats"><div>mean<b>${s.mean} MW</b></div><div>peak<b>${s.max} MW</b></div><div>PUE<b>${s.pue.toFixed(2)}</b></div></div>
+      <details><summary>Specifications</summary><div class="spec">
+        <p class="desc">${esc(sc.desc)}</p>
+        <dl>
+          <dt>Site type</dt><dd><code>${esc(p.scenario)}</code></dd>
+          <dt>Facility</dt><dd>${p.facility_mw} MW grid capacity; ${p.it_capacity_mw} MW IT</dd>
+          <dt>Servers</dt><dd>${p.n_nodes.toLocaleString()} × 8-GPU (${p.n_gpus.toLocaleString()} GPUs)</dd>
+          <dt>Workload mix</dt><dd>${esc(mixText(p.partitions))}</dd>
+          <dt>Cooling</dt><dd>${esc(p.cooling)}, design PUE ${p.pue_design}</dd>
+          <dt>Failures</dt><dd>${p.failure_mult}× measured job-failure rate</dd>
+          <dt>Window</dt><dd>${p.hours} h from ${String(p.start_hour).padStart(2, "0")}:00, step ${p.dt_s} s, seed ${p.seed}</dd>
+          <dt>Grid</dt><dd>no voltage dips; no BESS</dd>
+          <dt>Ramp</dt><dd>1 s ramp, 99th percentile: ${s.ramp_p99} MW/s</dd>
+          <dt>Events</dt><dd>${s.fault_pct}% of time labelled non-normal</dd>
+        </dl></div></details>
+      <div class="ds-foot"><span class="meta">CSV.gz · ${fmtMB(p.bytes)}</span>
+        <a class="btn btn-ghost btn-sm" href="${DATA_DIR}${encodeURIComponent(p.file)}" download>Download</a></div>
+    </article>`;
+  }).join("") || `<p class="result-empty">No profile matches these filters.</p>`;
+}
+fetch(DATA_DIR + "manifest.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(m => {
+  MAN = m;
+  const scs = [...new Set(m.profiles.map(p => p.scenario))], sizes = [...new Set(m.profiles.map(p => p.facility_mw))].sort((a, b) => a - b);
+  $("fScenario").innerHTML += scs.map(s => `<option value="${s}">${esc((SC[s] || {label: s}).label)}</option>`).join("");
+  $("fSize").innerHTML += sizes.map(s => `<option value="${s}">${s} MW</option>`).join("");
+  $("fScenario").onchange = $("fSize").onchange = renderDataset;
+  renderDataset();
+  $("colsTable").querySelector("tbody").innerHTML = Object.entries(m.columns).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+}).catch(() => { $("dsGrid").innerHTML = `<p class="result-empty">The dataset index could not be loaded. Please reload the page.</p>`; });
+
+/* ---------- generator form ---------- */
+$("gScenario").innerHTML = Object.entries(SC).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join("");
+$("gScenario").value = "mixed_workload";
+$("gDt").innerHTML = DT_CHOICES.map(d => `<option value="${d}">${d} s</option>`).join("");
+$("gDt").value = "1";
+function fillMix() {
+  const sc = SC[$("gScenario").value];
+  $("gScDesc").textContent = sc.desc + ` Default design PUE ${sc.pue.toFixed(2)}, ${sc.cooling} cooling.`;
+  PARTS.forEach(p => { const el = $("m" + p[0].toUpperCase() + p.slice(1)); el.value = sc.mix[p] || 0; });
+}
+function mixEnabled() {
+  const on = !$("gMixDefault").checked;
+  $("mixRow").querySelectorAll("input").forEach(i => i.disabled = !on);
+  $("mixRow").style.opacity = on ? 1 : 0.45;
+}
+$("gScenario").onchange = () => { fillMix(); estimate(); };
+$("gMixDefault").onchange = mixEnabled;
+fillMix(); mixEnabled();
+
+function addDip(t = "", v = "", d = "") {
+  const tb = $("dipsTable").querySelector("tbody");
+  if (tb.children.length >= 10) return;
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input type="number" min="0" step="any" value="${t}" aria-label="Dip start in seconds"></td>
+    <td><input type="number" min="0" max="0.95" step="0.01" value="${v}" aria-label="Dip voltage in per unit"></td>
+    <td><input type="number" min="0.001" max="10" step="any" value="${d}" aria-label="Dip duration in seconds"></td>
+    <td><button type="button" class="x-btn" aria-label="Remove dip">×</button></td>`;
+  tr.querySelector("button").onclick = () => tr.remove();
+  tb.appendChild(tr);
+}
+$("addDip").onclick = () => addDip(3600, 0.3, 0.075);
+
+const outVal = () => document.querySelector("input[name=gOut]:checked").value;
+function estimate() {
+  const h = +$("gHours").value, dt = +$("gDt").value, out = outVal();
+  const rows = Math.round(h * 3600 / dt), lim = MAX_ROWS[out];
+  const est = $("gEst");
+  if (!(h > 0)) { est.textContent = ""; return true; }
+  const mb = rows * ({full: 80, compact: 42, hil: 17, demand: 17}[out]) / 1e6;
+  if (rows > lim) {
+    est.className = "est bad";
+    est.textContent = `${rows.toLocaleString()} rows: over the limit of ${lim.toLocaleString()} for this output. Use a larger time step or a shorter duration.`;
+    return false;
+  }
+  est.className = "est";
+  est.textContent = `${rows.toLocaleString()} rows · about ${mb < 1 ? mb.toFixed(1) : Math.round(mb)} MB gzipped`;
+  return true;
+}
+["gHours", "gDt"].forEach(id => $(id).addEventListener("input", estimate));
+document.querySelectorAll("input[name=gOut]").forEach(r => r.addEventListener("change", estimate));
+estimate();
+
+function collect() {
+  const errs = [];
+  const num = (id, lo, hi, name, opt) => {
+    const raw = $(id).value.trim();
+    if (raw === "" && opt) return null;
+    const v = Number(raw);
+    if (raw === "" || !isFinite(v) || v < lo || v > hi) errs.push(`${name} must be between ${lo} and ${hi}.`);
+    return v;
+  };
+  const body = {
+    scenario: $("gScenario").value,
+    facility_mw: num("gSize", 1, 1000, "Size"),
+    hours: num("gHours", 0.01, 24, "Duration"),
+    dt_s: +$("gDt").value,
+    seed: Math.round(num("gSeed", 0, 9999, "Seed")),
+    start_hour: num("gStart", 0, 23.99, "Start hour"),
+    output: outVal(),
+    ride_through: $("gRide").checked,
+    dips_per_day: num("gDipsDay", 0, 50, "Random dips per day", true) || 0
+  };
+  if ($("gCooling").value) body.cooling = $("gCooling").value;
+  const pue = num("gPue", 1.03, 2, "Design PUE", true); if (pue !== null) body.pue_design = pue;
+  const fm = num("gFail", 0, 10, "Job failure rate", true); if (fm !== null) body.failure_mult = fm;
+  const bess = num("gBess", 0.01, 1000, "BESS ramp limit", true); if (bess !== null) body.bess_ramp_mw_s = bess;
+  if (!$("gMixDefault").checked) {
+    const mix = {}; let s = 0;
+    PARTS.forEach(p => { const v = Number($("m" + p[0].toUpperCase() + p.slice(1)).value) || 0; if (v < 0) errs.push("Workload shares cannot be negative."); if (v > 0) { mix[p] = v; s += v; } });
+    if (Math.abs(s - 1) > 0.01) errs.push(`Workload shares must sum to 1 (now ${s.toFixed(2)}).`);
+    body.partitions = mix;
+  }
+  body.dips = [];
+  $("dipsTable").querySelectorAll("tbody tr").forEach(tr => {
+    const [t, v, d] = [...tr.querySelectorAll("input")].map(i => Number(i.value));
+    if (!(t >= 0) || !(v >= 0 && v <= 0.95) || !(d > 0 && d <= 10)) errs.push("Each dip needs a start ≥ 0 s, a voltage 0–0.95 pu and a duration up to 10 s.");
+    else if (t >= body.hours * 3600) errs.push("Each dip must start within the profile duration.");
+    else body.dips.push({t_s: t, v_pu: v, dur_s: d});
+  });
+  if (body.output === "demand" && (body.dips.length || body.dips_per_day)) errs.push("The demand schedule has no grid events: remove the voltage dips or choose another output.");
+  if (!estimate()) errs.push("Too many rows for this output.");
+  return {body, errs: [...new Set(errs)]};
+}
+
+function showResult(sum, prev, url, fname, bytes) {
+  const sc = SC[sum.scenario] || {label: sum.scenario};
+  $("resultBody").innerHTML = `
+    <div class="chart">${chart(prev, {w: 600, h: 230, axes: true, label: "Grid power of the generated profile"})}</div>
+    <p class="hint" style="margin-top:6px;">Grid power (MW): mean per interval, with its range shaded.</p>
+    <div class="res-stats">
+      <div>mean<b>${sum.P_grid_mean_MW.toFixed(1)} MW</b></div>
+      <div>peak<b>${sum.P_grid_max_MW.toFixed(1)} MW</b></div>
+      <div>min<b>${sum.P_grid_min_MW.toFixed(1)} MW</b></div>
+      <div>PUE<b>${sum.PUE_mean.toFixed(2)}</b></div>
+      <div>1 s ramp p99<b>${sum.ramp_1s_P99_MW_s.toFixed(1)} MW/s</b></div>
+      <div>GPUs<b>${sum.n_gpus.toLocaleString()}</b></div>
+    </div>
+    <p class="hint" style="margin-bottom:14px;">${esc(sc.label)}, ${sum.facility_mw} MW, ${sum.hours} h at ${sum.dt_s} s, seed ${sum.seed}. ${sum.rows.toLocaleString()} rows × ${sum.columns} columns. ${(100 * sum.fault_frac).toFixed(1)}% of time labelled non-normal.</p>
+    <a class="btn btn-primary" href="${url}" download="${esc(fname)}">Download CSV.gz (${fmtMB(bytes)})</a>`;
+}
+
+let lastUrl = null;
+$("genForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("gStatus");
+  const {body, errs} = collect();
+  if (errs.length) { st.className = "status err"; st.innerHTML = errs.map(esc).join("<br>"); return; }
+  if (!API_URL) { st.className = "status err"; st.textContent = "The online generator is not connected yet."; return; }
+  const btn = $("gBtn"); btn.disabled = true;
+  st.className = "status"; st.innerHTML = `<span class="spinner"></span>Generating…`;
+  const slow = setTimeout(() => { st.innerHTML = `<span class="spinner"></span>Still working. The server may be starting up, which can take up to a minute.`; }, 8000);
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 150000);
+    const r = await fetch(API_URL.replace(/\/$/, "") + "/generate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body), signal: ctl.signal});
+    clearTimeout(to);
+    if (!r.ok) {
+      let msg = `The server returned an error (${r.status}).`;
+      try { const j = await r.json(); if (j.detail) msg = Array.isArray(j.detail) ? j.detail.map(d => (d.msg || "").replace(/^Value error, /, "")).join(" ") : j.detail; } catch (_) {}
+      throw new Error(msg);
+    }
+    const blob = await r.blob();
+    const sum = JSON.parse(r.headers.get("X-AIDC-Summary"));
+    const prev = JSON.parse(r.headers.get("X-AIDC-Preview"));
+    const cd = r.headers.get("Content-Disposition") || "";
+    const fname = (cd.match(/filename="([^"]+)"/) || [])[1] || "aidc_profile.csv.gz";
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    showResult(sum, prev, lastUrl, fname, blob.size);
+    st.className = "status"; st.textContent = `Done in ${sum.seconds} s on the server.`;
+  } catch (err) {
+    st.className = "status err";
+    st.textContent = err.name === "AbortError" ? "The request took too long. Try a shorter duration or a smaller site." :
+      (err.message === "Failed to fetch" ? "Could not reach the generator. Check your connection and try again." : err.message);
+  } finally { clearTimeout(slow); btn.disabled = false; }
+});
+
+if (!API_URL) { $("apiNotice").hidden = false; }
+else { fetch(API_URL.replace(/\/$/, "") + "/health").catch(() => {}); }   // wake a sleeping server early
+
+/* ---------- nav highlight ---------- */
+(function () {
+  const links = [...document.querySelectorAll("#siteNav a[data-target]")];
+  const secs = links.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+  if (!("IntersectionObserver" in window)) return;
+  const byId = Object.fromEntries(links.map(a => [a.dataset.target, a]));
+  const ob = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { links.forEach(l => l.classList.remove("active")); byId[en.target.id].classList.add("active"); }
+  }), {rootMargin: "-45% 0px -50% 0px"});
+  secs.forEach(s => ob.observe(s));
+})();
+</script>
+</body>
+</html>
