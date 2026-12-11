@@ -170,6 +170,20 @@
   .cite pre{ font-family:var(--mono); font-size:12px; color:var(--text-dim); background:var(--bg); border:1px solid var(--line); padding:14px; overflow-x:auto; margin:16px 0 0; white-space:pre-wrap; }
   .fine{ font-size:13.5px; color:var(--text-faint); line-height:1.65; margin-top:18px; max-width:760px; }
 
+
+  /* sources */
+  .src-group{ margin-bottom:40px; }
+  .src-group h3{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); font-weight:500; margin-bottom:6px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  .src{ display:grid; grid-template-columns:40px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .src:last-child{ border-bottom:none; }
+  .src-n{ font-family:var(--mono); color:var(--text-faint); font-size:13px; padding-top:2px; }
+  .src-cite{ font-size:15px; line-height:1.55; }
+  .src-cite a{ color:var(--cyan); text-decoration:none; word-break:break-word; }
+  .src-cite a:hover{ text-decoration:underline; }
+  .src-use{ font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-top:6px; }
+  .src-tag{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; border:1px solid var(--line); padding:2px 7px; border-radius:2px; margin-right:6px; white-space:nowrap; }
+  .src-tag.cal{ color:var(--amber); } .src-tag.val{ color:var(--cyan); } .src-tag.mod{ color:var(--text-dim); }
+
   footer{ border-top:1px solid var(--line); padding:28px 0 40px; position:relative; z-index:1; }
   .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
   .footer-inner p{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
@@ -187,6 +201,7 @@
       <a href="#dataset" data-target="dataset">Dataset</a>
       <a href="#generator" data-target="generator">Generator</a>
       <a href="#columns" data-target="columns">Columns</a>
+      <a href="#sources" data-target="sources">Sources</a>
       <a href="#cite" data-target="cite">Cite</a>
       <a href="index.html" class="back">← Main site</a>
     </nav>
@@ -331,9 +346,69 @@
     </div>
   </section>
 
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <p class="eyebrow">05 — Sources</p>
+      <div class="section-head">
+        <h2>Measurements and data behind the model</h2>
+        <p class="sub">Every published number the generator relies on comes from one of these sources. <span class="src-tag mod">Model</span> sets how something is represented; <span class="src-tag cal">Calibration</span> means parameters were fitted to it; <span class="src-tag val">Validation</span> means the output was checked against it.</p>
+      </div>
+      <div class="src-group">
+        <h3>GPU servers and training jobs</h3>
+        <div class="src"><div class="src-n">01</div><div>
+          <p class="src-cite">I. Latif, A. C. Newkirk, M. R. Carbone, A. Munir, Y. Lin, J. Koomey, X. Yu and Z. Dong, &ldquo;Empirical Measurements of AI Training Power Demand on a GPU-Accelerated Node,&rdquo; Brookhaven / Lawrence Berkeley National Laboratory, 2024; published in <em>IEEE Access</em>, 2025. <a href="https://arxiv.org/abs/2412.08602" target="_blank" rel="noopener">arXiv:2412.08602</a> · <a href="https://doi.org/10.1109/ACCESS.2025.3554728" target="_blank" rel="noopener">doi:10.1109/ACCESS.2025.3554728</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span><span class="src-tag cal">Calibration</span>Measured power of an 8&times;H100 server: idle level, the 8.4&nbsp;kW maximum observed (against 10.2&nbsp;kW rated) and the median level during LLM training. These set the per-server power range from which every facility is built up.</p></div></div>
+        <div class="src"><div class="src-n">02</div><div>
+          <p class="src-cite">NVIDIA, &ldquo;DGX H100/H200 System User Guide: Power Specifications.&rdquo; <a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html" target="_blank" rel="noopener">docs.nvidia.com</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span>Rated maximum of 10.2&nbsp;kW per 8-GPU server, used for nameplate sizing.</p></div></div>
+        <div class="src"><div class="src-n">03</div><div>
+          <p class="src-cite">E. Choukse <em>et al.</em> (Microsoft, OpenAI, NVIDIA), &ldquo;Power Stabilization for AI Training Datacenters,&rdquo; 2025. <a href="https://arxiv.org/abs/2508.14318" target="_blank" rel="noopener">arXiv:2508.14318</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span><span class="src-tag val">Validation</span>How synchronous training swings power between compute and communication phases, and the 0.2&ndash;3&nbsp;Hz band where those swings sit. Used for the training-iteration model and checked against the simulated spectrum.</p></div></div>
+        <div class="src"><div class="src-n">04</div><div>
+          <p class="src-cite">Llama Team, AI @ Meta, &ldquo;The Llama 3 Herd of Models,&rdquo; 2024. <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">arXiv:2407.21783</a></p>
+          <p class="src-use"><span class="src-tag cal">Calibration</span><span class="src-tag val">Validation</span>419 unexpected interruptions in 54 days on 16,384 GPUs: sets the job-failure rate, checked against the simulated rate. Also the reported tens-of-MW power swings of a large training job.</p></div></div>
+      </div>
+      <div class="src-group">
+        <h3>Production AI clusters</h3>
+        <div class="src"><div class="src-n">05</div><div>
+          <p class="src-cite">P. Patel, E. Choukse, C. Zhang, &Iacute;. Goiri, B. Warrier, N. Mahalingam and R. Bianchini, &ldquo;Characterizing Power Management Opportunities for LLMs in the Cloud,&rdquo; <em>ASPLOS &rsquo;24</em>, 2024 (POLCA). <a href="https://doi.org/10.1145/3620666.3651329" target="_blank" rel="noopener">doi:10.1145/3620666.3651329</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span><span class="src-tag cal">Calibration</span><span class="src-tag val">Validation</span>Production training and inference cluster power: peak utilisation and the share of 2&nbsp;s, 5&nbsp;s and 40&nbsp;s windows with large power rises. Inference bursts were fitted to the 2&nbsp;s and 40&nbsp;s figures and checked on the 5&nbsp;s figure; training peaks and spikes were checked.</p></div></div>
+        <div class="src"><div class="src-n">06</div><div>
+          <p class="src-cite">M. Jeon, S. Venkataraman, A. Phanishayee, J. Qian, W. Xiao and F. Yang, &ldquo;Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads,&rdquo; <em>USENIX ATC</em>, 2019. <a href="https://www.usenix.org/conference/atc19/presentation/jeon" target="_blank" rel="noopener">usenix.org</a> · Microsoft Philly trace (CC-BY 4.0): <a href="https://github.com/msr-fiddle/philly-traces" target="_blank" rel="noopener">github.com/msr-fiddle/philly-traces</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span><span class="src-tag cal">Calibration</span><span class="src-tag val">Validation</span>About 112,000 real jobs and 105,000 minutes of GPU utilisation (Oct&ndash;Dec 2017). Job sizes, run times and per-job utilisation of the research partition are drawn from it; one month was used for fitting and the following month held out for testing.</p></div></div>
+      </div>
+      <div class="src-group">
+        <h3>Facility efficiency</h3>
+        <div class="src"><div class="src-n">07</div><div>
+          <p class="src-cite">Google, &ldquo;Data Center Efficiency&rdquo; (fleet power usage effectiveness). <a href="https://www.datacenters.google/efficiency" target="_blank" rel="noopener">datacenters.google/efficiency</a></p>
+          <p class="src-use"><span class="src-tag val">Validation</span>Fleet-wide annual PUE of 1.09 (2024): the efficient end of the range the simulated liquid-cooled sites are checked against.</p></div></div>
+        <div class="src"><div class="src-n">08</div><div>
+          <p class="src-cite">Uptime Institute, &ldquo;Global Data Center Survey 2024,&rdquo; Keynote Report 146, July 2024. <a href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2024" target="_blank" rel="noopener">uptimeinstitute.com</a></p>
+          <p class="src-use"><span class="src-tag val">Validation</span>Industry average annual PUE of 1.56: the typical end of the range for the air-cooled and degraded cases.</p></div></div>
+      </div>
+      <div class="src-group">
+        <h3>Grid disturbances and ride-through</h3>
+        <div class="src"><div class="src-n">09</div><div>
+          <p class="src-cite">North American Electric Reliability Corporation, &ldquo;Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions,&rdquo; January 2025. <a href="https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf" target="_blank" rel="noopener">nerc.com</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span><span class="src-tag val">Validation</span>The July 2024 event: about 1,500&nbsp;MW of data-center load lost after six faults of 42&ndash;66&nbsp;ms at 0.25&ndash;0.40&nbsp;pu, with sites counting voltage disturbances and moving to backup power. The disturbance-counting behaviour is modelled from this report, and the event is replayed as a test.</p></div></div>
+        <div class="src"><div class="src-n">10</div><div>
+          <p class="src-cite">Information Technology Industry Council, &ldquo;ITI (CBEMA) Curve Application Note.&rdquo;</p>
+          <p class="src-use"><span class="src-tag mod">Model</span>Voltage-tolerance envelope of IT equipment, used as the ride-through boundary for voltage dips.</p></div></div>
+      </div>
+      <div class="src-group">
+        <h3>Mitigation options</h3>
+        <div class="src"><div class="src-n">11</div><div>
+          <p class="src-cite">NVIDIA Technical Blog, &ldquo;How New GB300 NVL72 Features Provide Steady Power for AI,&rdquo; 2025. <a href="https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai" target="_blank" rel="noopener">developer.nvidia.com</a></p>
+          <p class="src-use"><span class="src-tag mod">Model</span>Rack-level power smoothing (power caps, energy storage, GPU power floor): the basis of the optional GPU power-floor setting.</p></div></div>
+      </div>
+      <p class="fine">Values not listed here, such as chiller efficiency curves, cooling-loop time constants, UPS losses and backup-transfer delays, are engineering assumptions. They are stated as such in the model documentation and can be varied as study parameters.</p>
+    </div>
+  </section>
+
   <section class="band" id="cite">
     <div class="wrap">
-      <p class="eyebrow">05 — Cite</p>
+      <p class="eyebrow">06 — Cite</p>
       <div class="section-head">
         <h2>Using these profiles</h2>
       </div>
