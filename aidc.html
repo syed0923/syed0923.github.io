@@ -273,7 +273,7 @@
 
 <header class="site-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-mark"><span class="dot"></span>S. KHALEDUZZAMAN</a>
+    <a href="#top" class="nav-mark" id="brandMark"><span class="dot"></span>S. KHALEDUZZAMAN</a>
     <nav class="links" id="siteNav" aria-label="Page sections">
       <a href="#model" data-target="model">Model</a>
       <a href="#types" data-target="types">Site types</a>
@@ -284,7 +284,7 @@
       <a href="#library" data-target="library">Library</a>
       <a href="#landscape" data-target="landscape">Grid news</a>
       <a href="#cite" data-target="cite">Cite</a>
-      <a href="index.html" class="back">← Main site</a>
+      <a href="index.html" class="back" id="backMain" hidden>← Main site</a>
     </nav>
   </div>
 </header>
@@ -1121,6 +1121,24 @@ const LIB = [
   }
   [fT, fP].forEach(e => e.addEventListener("change", draw)); fQ.addEventListener("input", draw);
   draw();
+})();
+
+// Show the link back to the personal site only to visitors who came from it.
+// index.html links here as aidc.html?from=home; the choice is remembered for this tab.
+(function homeLink(){
+  let fromHome = false;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("from") === "home") { sessionStorage.setItem("aidcFromHome", "1"); }
+    fromHome = sessionStorage.getItem("aidcFromHome") === "1";
+    if (q.has("from")) { q.delete("from"); const rest = q.toString(); history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash); }
+  } catch (e) {
+    fromHome = /[?&]from=home\b/.test(location.search);
+  }
+  if (fromHome) {
+    const back = document.getElementById("backMain"); if (back) back.hidden = false;
+    const brand = document.getElementById("brandMark"); if (brand) brand.href = "index.html";
+  }
 })();
 </script>
 </body>
