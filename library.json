@@ -1,0 +1,906 @@
+{
+ "_how_to_update": "Add an object to 'resources' or 'events', save, and upload this file. The page reads it on load. type must be one of 'types'; power is measured, estimate, none, model or event. type_info sets the caption and 'use' line shown on each group's banner.",
+ "updated": "2026-12-29",
+ "types": [
+  "Load profiles and power telemetry",
+  "GPU cluster workload",
+  "LLM inference",
+  "Energy benchmarks",
+  "Grid models and tools",
+  "Grid events and reports",
+  "Fleet and facility"
+ ],
+ "resources": [
+  {
+   "name": "Dataset of Generative AI Workload Power Profiles",
+   "by": "National Laboratory of the Rockies (Kestrel HPC), via the Open Energy Data Initiative, 2026",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Power traces of GPU jobs for LLM and image-generation training and inference, varied by workload, dataset and node count, with metadata for each run. Also includes example whole-facility power profiles from a bottom-up data center model.",
+   "meta": [
+    "5–10 Hz",
+    "GPU jobs",
+    "CC BY 4.0"
+   ],
+   "links": [
+    [
+     "Dataset",
+     "https://data.openei.org/submissions/8651"
+    ],
+    [
+     "Paper (arXiv)",
+     "https://arxiv.org/abs/2604.07345"
+    ],
+    [
+     "Paper",
+     "https://doi.org/10.1016/j.adapen.2026.100320"
+    ]
+   ]
+  },
+  {
+   "name": "MIT Supercloud Dataset",
+   "by": "MIT Lincoln Laboratory Supercomputing Center (TX-Gaia), 2021",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Slurm scheduler logs with per-job CPU and GPU time series: GPU power, utilization, memory and temperature, plus node monitoring and file-system logs. GPU partition of 224 nodes with two V100 GPUs each.",
+   "meta": [
+    "GPU data at 100 ms",
+    "Feb–Oct 2021",
+    "> 2 TB",
+    "CC BY-NC-ND 4.0"
+   ],
+   "note": "Free download from the AWS Open Data registry; no AWS account needed.",
+   "links": [
+    [
+     "Dataset",
+     "https://dcc.mit.edu/data"
+    ],
+    [
+     "AWS registry",
+     "https://registry.opendata.aws/dcc/"
+    ],
+    [
+     "Paper",
+     "https://doi.org/10.1109/HPEC49654.2021.9622850"
+    ]
+   ]
+  },
+  {
+   "name": "MIT AI Systems Dataset",
+   "by": "MIT Lincoln Laboratory, 2026",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Six months from about 300 nodes with two H100 NVL GPUs each in an air-cooled pod, plus a dedicated AI workload run. Per-GPU nvidia-smi readings (power, clocks, temperature, utilization) together with facility data: pod power, aisle temperatures, outside air, total IT power and PUE.",
+   "meta": [
+    "H100 NVL",
+    "facility + IT",
+    "2026"
+   ],
+   "note": "Released under a data use agreement; see the paper for access terms.",
+   "links": [
+    [
+     "Paper",
+     "https://arxiv.org/abs/2612.12118"
+    ],
+    [
+     "MIT Datacenter Challenge",
+     "https://dcc.mit.edu/"
+    ]
+   ]
+  },
+  {
+   "name": "Google PowerData2019 and ClusterData2019",
+   "by": "Google, traces from May 2019",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Power use of 57 power domains in Google data centers for May 2019, two of them with a medium-voltage power-plane design. Pairs with the ClusterData2019 Borg workload trace of eight cells over the same month.",
+   "meta": [
+    "57 power domains",
+    "May 2019",
+    "BigQuery or CSV",
+    "CC BY"
+   ],
+   "links": [
+    [
+     "Power trace",
+     "https://github.com/google/cluster-data/blob/master/PowerData2019.md"
+    ],
+    [
+     "Workload trace",
+     "https://github.com/google/cluster-data/blob/master/ClusterData2019.md"
+    ]
+   ]
+  },
+  {
+   "name": "Summit per-component power and thermal measurements",
+   "by": "Oak Ridge Leadership Computing Facility (ORNL), 2022",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Long-term power and temperature of GPUs and CPUs on Summit (27,756 V100 GPUs, up to 13 MW), as 10-second and 1-minute means taken from 1 Hz measurements, over five month-long periods from 2020 onward.",
+   "meta": [
+    "10 s and 1 min",
+    "13 MW system",
+    "liquid cooled"
+   ],
+   "links": [
+    [
+     "Dataset (DOI)",
+     "https://doi.org/10.13139/OLCF/1861393"
+    ],
+    [
+     "Code",
+     "https://github.com/at-aaims/summit_power_and_thermal_data"
+    ]
+   ]
+  },
+  {
+   "name": "ClusterWise (Summit)",
+   "by": "Hugging Face dataset, 2025",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Operational data from Summit: scheduler logs, GPU failure events, CPU and GPU temperatures, DC power of each V100 GPU and Power9 CPU, AC input power of the node power supplies, and node layout.",
+   "meta": [
+    "240 GB",
+    "CC BY 4.0"
+   ],
+   "links": [
+    [
+     "Dataset",
+     "https://huggingface.co/datasets/MachaParfait/ClusterWise"
+    ]
+   ]
+  },
+  {
+   "name": "M100 ExaData (Marconi100)",
+   "by": "CINECA and University of Bologna, 2023",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Whole-system data from a Top10 supercomputer over two and a half years: node metrics for 980+ nodes (power, temperatures, GPU usage), the liquid-cooling and air-conditioning plant, power supply units, scheduler and job data, alerts and weather.",
+   "meta": [
+    "49.9 TB",
+    "2.5 years",
+    "Parquet",
+    "cooling plant included"
+   ],
+   "links": [
+    [
+     "Dataset (part 1)",
+     "https://zenodo.org/records/7588815"
+    ],
+    [
+     "Paper",
+     "https://doi.org/10.1038/s41597-023-02174-3"
+    ]
+   ]
+  },
+  {
+   "name": "PM100: job power consumption dataset",
+   "by": "University of Bologna, 2023",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "231,116 jobs from Marconi100 (May–October 2020), each with its power consumption at node, CPU and memory level. Derived from M100 ExaData.",
+   "meta": [
+    "231k jobs",
+    "287 MB Parquet"
+   ],
+   "links": [
+    [
+     "Dataset",
+     "https://zenodo.org/records/10127767"
+    ]
+   ]
+  },
+  {
+   "name": "F-DATA (Fugaku)",
+   "by": "University of Bologna and RIKEN, 2024",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "About 24 million jobs on Fugaku from March 2021 to April 2024, with duration, exit code, energy, node power and performance metrics. Fugaku is CPU-only, so this suits HPC rather than GPU studies.",
+   "meta": [
+    "24M jobs",
+    "2021–2024",
+    "Parquet"
+   ],
+   "links": [
+    [
+     "Dataset",
+     "https://zenodo.org/records/11467483"
+    ],
+    [
+     "Paper",
+     "https://doi.org/10.1038/s41597-025-05633-1"
+    ]
+   ]
+  },
+  {
+   "name": "LAST: Lassen job dataset",
+   "by": "Lawrence Livermore National Laboratory",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "About 1.4 million jobs on the Lassen GPU supercomputer (August 2018 – November 2020) with job, node and job-step allocation and accumulated energy per job.",
+   "meta": [
+    "1.4M jobs",
+    "2018–2020"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/LLNL/LAST"
+    ],
+    [
+     "OSTI record",
+     "https://www.osti.gov/biblio/2446528"
+    ]
+   ]
+  },
+  {
+   "name": "Generic and ML workloads in an HPC datacenter (SURF Lisa)",
+   "by": "Chu et al., SURF Lisa cluster, 2024",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Slurm job records (Dec 2021 – Nov 2022) and node metrics every 30 s, including CPU and GPU power and temperature, for a 338-node cluster where about 15 % of nodes have GPUs for ML jobs.",
+   "meta": [
+    "30 s",
+    "CC BY 4.0"
+   ],
+   "links": [
+    [
+     "Dataset",
+     "https://zenodo.org/records/13685426"
+    ]
+   ]
+  },
+  {
+   "name": "LLM-PowerTrace",
+   "by": "New York University, University of Alberta and MIT, 2026",
+   "type": "Load profiles and power telemetry",
+   "power": "measured",
+   "what": "Time-resolved power of each GPU for 1,788 fine-tuning runs (full, LoRA and QLoRA) on L40S, A100, H100 and H200, and 405 vLLM inference runs on A100, H100 and H200, in controlled configuration sweeps.",
+   "meta": [
+    "100 ms per GPU",
+    "training + inference"
+   ],
+   "note": "The paper says the complete dataset will be released on acceptance; check the explorer for what is available now.",
+   "links": [
+    [
+     "Explorer and data",
+     "https://systems-power-review.github.io/training-power-trace-explorer/"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2610.38315"
+    ]
+   ]
+  },
+  {
+   "name": "AcmeTrace (Shanghai AI Laboratory)",
+   "by": "Shanghai AI Lab, NSDI '24",
+   "type": "GPU cluster workload",
+   "power": "measured",
+   "what": "Six months (March–August 2023) of LLM development on two A100 clusters with 4,704 GPUs: 880,740 jobs, utilization, and server and GPU power from IPMI.",
+   "meta": [
+    "A100",
+    "880k jobs",
+    "80 GB full set"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/InternLM/AcmeTrace"
+    ]
+   ]
+  },
+  {
+   "name": "Alibaba GPU cluster traces",
+   "by": "Alibaba Cluster Trace Program, 2020–2026",
+   "type": "GPU cluster workload",
+   "power": "none",
+   "what": "Several releases: the 2020 PAI machine-learning trace (6,500+ GPUs, two months), a 2023 heterogeneous-GPU trace, a 2025 recommendation-model serving trace, and a 2026 six-month trace of up to 155,410 GPUs on 37,707 servers.",
+   "meta": [
+    "up to 155k GPUs",
+    "jobs, utilization, inventory"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/alibaba/clusterdata"
+    ]
+   ]
+  },
+  {
+   "name": "Microsoft Philly traces",
+   "by": "Microsoft Research, ATC '19",
+   "type": "GPU cluster workload",
+   "power": "none",
+   "what": "117,325 deep-learning training jobs submitted August–December 2017 on Microsoft's internal multi-tenant GPU clusters, with per-minute utilization of every GPU.",
+   "meta": [
+    "117k jobs",
+    "1-min GPU util",
+    "1 GB compressed"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/msr-fiddle/philly-traces"
+    ]
+   ]
+  },
+  {
+   "name": "Helios traces (SenseTime)",
+   "by": "SenseTime and NTU S-Lab, SC '21",
+   "type": "GPU cluster workload",
+   "power": "none",
+   "what": "Six months of 2020 jobs from four GPU clusters of SenseTime's Helios datacenter, which has over 12,000 GPUs.",
+   "meta": [
+    "3.36M jobs",
+    "2020"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/S-Lab-System-Group/HeliosData"
+    ]
+   ]
+  },
+  {
+   "name": "Azure LLM inference traces",
+   "by": "Microsoft Azure, 2023 and 2024",
+   "type": "LLM inference",
+   "power": "none",
+   "what": "Request arrivals with input and output token counts from Azure LLM inference services: November 2023 (Splitwise, ISCA '24) and May 2024 (DynamoLLM). The same repository has Azure VM and Functions traces.",
+   "meta": [
+    "per-request tokens",
+    "2023, 2024"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/Azure/AzurePublicDataset"
+    ]
+   ]
+  },
+  {
+   "name": "BurstGPT",
+   "by": "Azure OpenAI GPT service workload, 2024",
+   "type": "LLM inference",
+   "power": "none",
+   "what": "Millions of ChatGPT and GPT-4 requests over about four months, with timestamps, token counts, response times and conversation or API mode, including failed requests.",
+   "meta": [
+    "per-request tokens and latency",
+    "CC BY 4.0"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/HPMLL/BurstGPT"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2401.17644"
+    ]
+   ]
+  },
+  {
+   "name": "Mooncake trace (Kimi)",
+   "by": "Moonshot AI and Tsinghua University, FAST '25",
+   "type": "LLM inference",
+   "power": "none",
+   "what": "Request trace from the Kimi chatbot service as a JSONL file, released with the Mooncake disaggregated serving system.",
+   "meta": [
+    "JSONL"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/kvcache-ai/Mooncake"
+    ]
+   ]
+  },
+  {
+   "name": "ML.ENERGY Leaderboard and Benchmark",
+   "by": "University of Michigan, NeurIPS '25 Datasets & Benchmarks",
+   "type": "Energy benchmarks",
+   "power": "measured",
+   "what": "Measured GPU energy per request for 40 generative-AI model architectures across 6 tasks, on several GPU types and settings. Code and data are open.",
+   "meta": [
+    "energy per request",
+    "H100, A100"
+   ],
+   "links": [
+    [
+     "Leaderboard",
+     "https://ml.energy/leaderboard"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2505.06371"
+    ]
+   ]
+  },
+  {
+   "name": "AI Energy Score",
+   "by": "Hugging Face and partners, since 2025",
+   "type": "Energy benchmarks",
+   "power": "measured",
+   "what": "Standardized inference energy ratings for AI models, all measured on NVIDIA H100 GPUs, with a 1–5 star scale. Updated about every six months.",
+   "meta": [
+    "H100",
+    "per-task energy"
+   ],
+   "links": [
+    [
+     "Project",
+     "https://huggingface.github.io/AIEnergyScore"
+    ]
+   ]
+  },
+  {
+   "name": "MLPerf Power",
+   "by": "MLCommons",
+   "type": "Energy benchmarks",
+   "power": "measured",
+   "what": "System power measured alongside MLPerf Inference and Training results, from edge devices to data-center-scale systems, under one measurement method.",
+   "meta": [
+    "system-level power",
+    "since 2021"
+   ],
+   "links": [
+    [
+     "Results",
+     "https://mlcommons.org/benchmarks/inference/"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2410.12032"
+    ]
+   ]
+  },
+  {
+   "name": "Watt Counts",
+   "by": "Fadel Argerich et al., 2026",
+   "type": "Energy benchmarks",
+   "power": "measured",
+   "what": "Open energy-aware dataset of LLM inference across heterogeneous accelerators, in both batch and online serving, with a benchmark that accepts community submissions.",
+   "meta": [
+    "50 models × 10 GPU types"
+   ],
+   "links": [
+    [
+     "Paper",
+     "https://arxiv.org/abs/2604.09048"
+    ]
+   ]
+  },
+  {
+   "name": "PNNL Data Center Model Library (DML)",
+   "by": "Pacific Northwest National Laboratory, alpha Jan 2026, beta Aug 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "A library of generic electromagnetic-transient (EMT) models of data centers for grid-level studies, covering different data center power architectures, with guidance on when EMT studies are needed for interconnection. Ten test cases in the beta release.",
+   "meta": [
+    "EMT",
+    "PSCAD",
+    "10 test cases"
+   ],
+   "note": "Generic models: site-specific data are needed before they represent a real facility.",
+   "links": [
+    [
+     "Beta report",
+     "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies-beta-release"
+    ],
+    [
+     "OSTI (beta)",
+     "https://www.osti.gov/biblio/3422378"
+    ],
+    [
+     "OSTI (alpha)",
+     "https://www.osti.gov/biblio/3013288"
+    ]
+   ]
+  },
+  {
+   "name": "Generic EMT Modeling of Data Center Load (Dartmouth)",
+   "by": "Dartmouth College, Thayer School of Engineering, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "Modular PSCAD model of a data center load at three fidelity levels for the UPS (switching, average and reduced-order), with PSU stages, a battery-backed UPS, VFD-driven cooling pumps and lighting. Responds to both grid-side and load-side disturbances.",
+   "meta": [
+    "EMT",
+    "PSCAD",
+    "multi-fidelity"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/xingyuz-phd/Generic-EMT-Modeling-of-Data-Center-Load"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2611.10179"
+    ]
+   ]
+  },
+  {
+   "name": "Dynamic Modeling of AI Data Center Load in PSCAD (ERCOT / Texas A&M)",
+   "by": "Texas A&M Engineering Experiment Station and ERCOT, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "Open-source EMT model of an AI data center with a double-conversion UPS and bypass switch. Test cases show UPS mode transitions, voltage ride-through and time-varying compute load. A crypto-miner model is on the same page.",
+   "meta": [
+    "EMT",
+    "PSCAD",
+    "3 test cases"
+   ],
+   "links": [
+    [
+     "Models (ERCOT GRIT)",
+     "https://www.ercot.com/about/grit/large-load-modeling"
+    ],
+    [
+     "Manual",
+     "https://www.ercot.com/files/docs/2026/04/24/Dynamic-Modeling-of-AI-Data-Center-Load-in-PSCAD-Manual.pdf"
+    ]
+   ]
+  },
+  {
+   "name": "Electromagnetic Transient Modeling of Data Centers (NLR)",
+   "by": "National Laboratory of the Rockies, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "PSCAD model library with a detailed IT rack model that follows commercial power supplies, plus generic UPS, gas turbine and motor (cooling) models, for grid-connected and off-grid sites. Use cases: a 5.5 kW PSU, a 33 kW rack and a data center.",
+   "meta": [
+    "EMT",
+    "PSCAD",
+    "off-grid too"
+   ],
+   "links": [
+    [
+     "Model library (IEEE DataPort)",
+     "https://ieee-dataport.org/open-access/electromagnetic-transient-emt-modeling-data-centers"
+    ],
+    [
+     "Report",
+     "https://www.nlr.gov/docs/fy26osti/101189.pdf"
+    ]
+   ]
+  },
+  {
+   "name": "Comparison of open-source PSCAD EMT models for AI data centers",
+   "by": "University of Toronto, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "Side-by-side review of the four public PSCAD data center models above (ERCOT/Texas A&M, NLR, PNNL, Dartmouth): what each represents, its test cases and when to use it.",
+   "meta": [
+    "review"
+   ],
+   "links": [
+    [
+     "Paper",
+     "https://arxiv.org/abs/2611.23594"
+    ]
+   ]
+  },
+  {
+   "name": "OpenG2G",
+   "by": "University of Michigan, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "Python platform that co-simulates an AI data center (from measured LLM power traces), a distribution grid in OpenDSS and controllers, each at its own time step, to test data center–grid coordination such as GPU batch-size control for voltage.",
+   "meta": [
+    "Python",
+    "OpenDSS",
+    "Apache-2.0"
+   ],
+   "links": [
+    [
+     "Repository",
+     "https://github.com/gpu2grid/openg2g"
+    ],
+    [
+     "Paper",
+     "https://arxiv.org/abs/2605.05519"
+    ]
+   ]
+  },
+  {
+   "name": "Synthetic AI data center load profiles from MIT and SURF data (PNNL-38601)",
+   "by": "Pacific Northwest National Laboratory, 2026",
+   "type": "Grid models and tools",
+   "power": "model",
+   "what": "Analysis of the power use of large dynamic digital loads in the open MIT Supercloud and SURF datasets, with power characteristics for operators and a first model for generating synthetic load profiles.",
+   "meta": [
+    "report"
+   ],
+   "links": [
+    [
+     "Report",
+     "https://www.pnnl.gov/publications/reliable-integration-ai-data-centers-scale-analysis-modeling-and-synthetic-data"
+    ]
+   ]
+  },
+  {
+   "name": "NERC incident review: simultaneous voltage-sensitive load reductions",
+   "by": "NERC, January 2025",
+   "type": "Grid events and reports",
+   "power": "event",
+   "what": "Review of the 10 July 2024 Northern Virginia event in which about 1,500 MW of data center load moved to backup after a line fault caused repeated voltage dips. The reference case for data center ride-through.",
+   "meta": [
+    "Jul 2024",
+    "~1,500 MW"
+   ],
+   "links": [
+    [
+     "Report",
+     "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf"
+    ]
+   ]
+  },
+  {
+   "name": "PJM: July 22, 2026 Dominion load transfer event",
+   "by": "PJM Interconnection, July–August 2026",
+   "type": "Grid events and reports",
+   "power": "event",
+   "what": "About 3,800 MW of data center load transferred to backup after a 230 kV fault, in two waves (2,970 MW, then 1,099 MW after high voltage), the largest load transfer in PJM history. Slides include the event timeline and system load and ACE plots.",
+   "meta": [
+    "Jul 2026",
+    "~3,800 MW",
+    "two waves"
+   ],
+   "links": [
+    [
+     "PJM presentation",
+     "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/sos/2026/20260730/20260730-item-06---july-22-dominion-load-transfer-event---presentation.pdf"
+    ],
+    [
+     "PJM summary",
+     "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/"
+    ]
+   ]
+  },
+  {
+   "name": "NERC Level 3 alert and reliability guideline on large loads",
+   "by": "NERC, April–May 2026",
+   "type": "Grid events and reports",
+   "power": "event",
+   "what": "The reliability guideline Risk Mitigation for Emerging Large Loads and NERC's Level 3 Essential Actions alert on computational loads: recommended modeling, studies, instrumentation, commissioning and ride-through practices.",
+   "meta": [
+    "guideline",
+    "alert"
+   ],
+   "links": [
+    [
+     "Guideline",
+     "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf"
+    ],
+    [
+     "Level 3 alert",
+     "https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf"
+    ]
+   ]
+  },
+  {
+   "name": "Computational load reliability standards (FERC RD26-7, NERC Project 2026-02)",
+   "by": "FERC and NERC, 2026",
+   "type": "Grid events and reports",
+   "power": "event",
+   "what": "FERC's July 2026 order requiring mandatory standards for computational loads, and NERC's standards project, which has proposed CLO-001-1 (interconnection, studies, modeling), CLO-002-1 (operational data) and CLO-003-1 (protection and disturbance monitoring).",
+   "meta": [
+    "rules",
+    "2026–2027"
+   ],
+   "links": [
+    [
+     "FERC order",
+     "https://www.ferc.gov/sites/default/files/2026-07/RD26-7-000.pdf"
+    ],
+    [
+     "NERC project",
+     "https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads"
+    ]
+   ]
+  },
+  {
+   "name": "Epoch AI data centers database",
+   "by": "Epoch AI, updated regularly",
+   "type": "Fleet and facility",
+   "power": "estimate",
+   "what": "Major AI data centers with timelines of IT power capacity, compute and cost, estimated from satellite imagery, permits and public documents. Downloadable as CSV or ZIP.",
+   "meta": [
+    "site-level MW",
+    "CSV",
+    "CC BY"
+   ],
+   "links": [
+    [
+     "Database",
+     "https://epoch.ai/data/data-centers"
+    ],
+    [
+     "Documentation",
+     "https://epoch.ai/data/data-centers-documentation"
+    ]
+   ]
+  },
+  {
+   "name": "ICARUS Data Center Dataset (ICARUS-DC)",
+   "by": "Johns Hopkins ICARUS initiative (Ralph O'Connor Sustainable Energy Institute, JHU APL), 2025",
+   "type": "Fleet and facility",
+   "power": "estimate",
+   "what": "Cleaned and gap-filled inventory of U.S. data centers, with separate PJM and New York subsets, compiled from NREL, Data Center Map and S&P Global sources to study how data centers affect regional load and electricity prices. Missing values are filled by multiple imputation; some PJM market data are not in the public version.",
+   "meta": [
+    "site inventory",
+    "PJM, New York",
+    "CSV",
+    "data CC BY 4.0"
+   ],
+   "note": "Site-level attributes, not power time series. Code (MIT) rebuilds the cleaned files.",
+   "links": [
+    [
+     "Repository",
+     "https://github.com/HopkinsICARUS/ICARUS-DC-Dataset"
+    ]
+   ]
+  },
+  {
+   "name": "IM3 Open Source Data Center Atlas",
+   "by": "Pacific Northwest National Laboratory",
+   "type": "Fleet and facility",
+   "power": "none",
+   "what": "Locations of existing U.S. data centers derived from OpenStreetMap, as point, building and campus layers mapped to counties, for studying where data center growth concentrates.",
+   "meta": [
+    "U.S. locations",
+    "GIS layers"
+   ],
+   "links": [
+    [
+     "OSTI record",
+     "https://www.osti.gov/biblio/2550666"
+    ]
+   ]
+  },
+  {
+   "name": "U.S. Data Center Energy Usage Report",
+   "by": "Lawrence Berkeley National Laboratory, 2024 and 2025 update",
+   "type": "Fleet and facility",
+   "power": "estimate",
+   "what": "National estimates of U.S. data center electricity use from 2014, with scenarios to 2028 (2024 report) and 2030 (2025 update), built bottom-up from equipment shipments.",
+   "meta": [
+    "national TWh",
+    "scenarios"
+   ],
+   "links": [
+    [
+     "2024 report",
+     "https://doi.org/10.71468/P1WC7Q"
+    ],
+    [
+     "2025 update",
+     "https://doi.org/10.71468/P1RP4F"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "date": "Jul 10, 2024",
+   "title": "~1,500 MW of data centers leave the grid in Northern Virginia.",
+   "text": "A line fault caused six voltage dips; data centers moved to backup power and stayed there. The case our dynamic model is validated against.",
+   "links": [
+    [
+     "NERC incident review",
+     "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf"
+    ]
+   ]
+  },
+  {
+   "date": "Feb 17, 2025",
+   "title": "A second ~1,500 MW load transfer",
+   "text": "in the same Dominion zone.",
+   "links": [
+    [
+     "PJM",
+     "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/"
+    ]
+   ]
+  },
+  {
+   "date": "Apr 30 – May 4, 2026",
+   "title": "NERC posts a reliability guideline",
+   "text": "on risk mitigation for emerging large loads and issues a Level 3 “essential actions” alert on computational loads, its highest level.",
+   "links": [
+    [
+     "Guideline",
+     "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf"
+    ],
+    [
+     "Alert",
+     "https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf"
+    ]
+   ]
+  },
+  {
+   "date": "Jul 16, 2026",
+   "title": "FERC orders NERC to file mandatory reliability standards",
+   "text": "for computational loads, and registration criteria, by 31 December 2026.",
+   "links": [
+    [
+     "FERC order RD26-7",
+     "https://www.ferc.gov/sites/default/files/2026-07/RD26-7-000.pdf"
+    ]
+   ]
+  },
+  {
+   "date": "Jul 22, 2026",
+   "title": "~3,800 MW transfers to backup, the largest in PJM history.",
+   "text": "After a 230 kV line fault, 2,970 MW left first; the resulting high voltage pushed another 1,099 MW off a minute later. PJM load fell from 99,984 to 96,205 MW.",
+   "links": [
+    [
+     "PJM presentation",
+     "https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/sos/2026/20260730/20260730-item-06---july-22-dominion-load-transfer-event---presentation.pdf"
+    ]
+   ]
+  },
+  {
+   "date": "Aug 1, 2026",
+   "title": "ERCOT ride-through requirements for large computational loads take effect",
+   "text": "(NOGRR 282 / NPRR 1308, approved by the PUCT in July).",
+   "links": [
+    [
+     "ERCOT",
+     "https://www.ercot.com/files/docs/2026/09/17/10-Interconnection-and-Grid-Analysis-Update-REVISED.pdf"
+    ]
+   ]
+  },
+  {
+   "date": "Oct 21 – Nov 16, 2026",
+   "title": "NERC files with FERC:",
+   "text": "registration criteria for computational-load owners and operators, then three proposed standards, CLO-001-1 (interconnection, studies and modeling), CLO-002-1 (operational data and communications) and CLO-003-1 (protection coordination and disturbance monitoring), with a request for expedited approval.",
+   "links": [
+    [
+     "APPA summary",
+     "https://www.publicpower.org/periodical/article/nerc-seeks-ferc-approval-proposed-reliability-standards-tied-integration-computational-loads"
+    ],
+    [
+     "NERC Project 2026-02",
+     "https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads"
+    ]
+   ]
+  }
+ ],
+ "type_info": {
+  "Load profiles and power telemetry": {
+   "caption": "Measured power, ready to use as load profiles",
+   "use": "Calibrate or validate a load model, or replay real power in a grid study."
+  },
+  "GPU cluster workload": {
+   "caption": "How real GPU clusters are used",
+   "use": "Job sizes, run times, failures and utilization from production schedulers, to drive or check a workload model.",
+   "tag": "Job traces"
+  },
+  "LLM inference": {
+   "caption": "Every request, timed and counted",
+   "use": "Arrival times and token counts from live LLM services, to build inference demand, bursts and daily cycles.",
+   "tag": "Request traces"
+  },
+  "Energy benchmarks": {
+   "caption": "Energy per request, measured on real GPUs",
+   "use": "Turn a workload into power: joules per request for each model, GPU type and setting.",
+   "tag": "Benchmarks"
+  },
+  "Grid models and tools": {
+   "caption": "Open grid models you can run today",
+   "use": "Public EMT models in PSCAD and co-simulation tools, to compare with or plug a load profile into.",
+   "tag": "Models"
+  },
+  "Grid events and reports": {
+   "caption": "When data centers left the grid",
+   "use": "Official reports with event sizes and timelines, for validation cases, and the rules written in response.",
+   "tag": "Events"
+  },
+  "Fleet and facility": {
+   "caption": "Where the sites are and how big they get",
+   "use": "Site locations, capacities and national energy estimates, for planning-scale and regional studies.",
+   "tag": "Sites"
+  }
+ }
+}

@@ -196,7 +196,24 @@
   .lib-meta{ display:flex; flex-wrap:wrap; gap:6px; }
   .lib-meta span{ font-family:var(--mono); font-size:11px; border:1px solid var(--line); padding:2px 7px; border-radius:2px; color:var(--text-dim); }
   .lib-meta span.pw{ color:var(--amber); border-color:var(--amber-dim); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .chip{ font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--text-dim); background:var(--bg-alt); border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .chip span{ color:var(--text-faint); margin-left:4px; }
+  .chip:hover{ border-color:#34404f; color:var(--text); }
+  .chip.on{ background:var(--amber-soft); border-color:var(--amber); color:var(--amber); }
+  .chip.on span{ color:var(--amber-dim); }
+  .grp{ margin:0 0 34px; --acc:var(--amber); }
+  .grp.g1{ --acc:var(--cyan); } .grp.g2{ --acc:#B7A6F0; } .grp.g3{ --acc:#7FC8F8; } .grp.g4{ --acc:var(--red); } .grp.g5{ --acc:#9BD37A; }
+  .grp-banner{ position:relative; border:1px solid var(--line); border-left:4px solid var(--acc); border-radius:4px; padding:20px 24px 18px; margin-bottom:16px;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--acc) 13%, transparent), transparent 70%), var(--bg-raise); }
+  .grp-tag{ display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:#0B0F14; background:var(--acc); padding:3px 9px; border-radius:2px; margin-bottom:10px; }
+  .grp-cap{ font-family:var(--serif); font-size:clamp(21px,2.6vw,27px); line-height:1.2; color:var(--text); margin:0 0 6px; }
+  .grp-use{ font-size:14.5px; color:var(--text-dim); max-width:760px; margin:0; line-height:1.55; }
+  .grp-kind{ position:absolute; top:18px; right:22px; font-family:var(--mono); font-size:11px; color:var(--text-faint); }
+  @media (max-width:620px){ .grp-kind{ position:static; display:block; margin-top:8px; } }
   .lib-meta span.est{ color:var(--cyan); }
+  .lib-meta span.mdl{ color:#B7A6F0; border-color:#4c4470; }
+  .lib-meta span.evt{ color:var(--red); border-color:#6b3a36; }
   .lib-note{ font-size:12.5px; color:var(--text-faint); }
   .lib-links{ display:flex; flex-wrap:wrap; gap:14px; margin-top:auto; padding-top:4px; }
   .lib-links a{ font-size:13.5px; color:var(--cyan); text-decoration:none; }
@@ -281,7 +298,8 @@
       <a href="#generator" data-target="generator">Generator</a>
       <a href="#columns" data-target="columns">Columns</a>
       <a href="#sources" data-target="sources">Sources</a>
-      <a href="#library" data-target="library">Library</a>
+      <a href="#library" data-target="library">Open data</a>
+      <a href="#beyond" data-target="beyond">Beyond</a>
       <a href="#landscape" data-target="landscape">Grid news</a>
       <a href="#cite" data-target="cite">Cite</a>
       <a href="index.html" class="back" id="backMain" hidden>← Main site</a>
@@ -318,8 +336,8 @@
         <a class="guide-card" href="#library">
           <span class="guide-k">Others&rsquo; data</span>
           <h3>Open data library</h3>
-          <p class="guide-what">25 public datasets: measured GPU and facility power, GPU cluster job traces, LLM request traces, energy benchmarks and site inventories.</p>
-          <p class="guide-when"><b>Use it when</b> you need measured data to calibrate or validate a model, or real job and request traces to drive one.</p>
+          <p class="guide-what">Open load profiles and power measurements (MIT, NLR, Google, ORNL and more). Beyond them: job and request traces, open EMT models (PNNL, Dartmouth, NLR, ERCOT) and NERC event reports.</p>
+          <p class="guide-when"><b>Use it when</b> you need measured data to calibrate or validate a model, an existing grid model to compare with, or the report on a real event.</p>
         </a>
         <a class="guide-card" href="#landscape">
           <span class="guide-k">Context</span>
@@ -596,25 +614,39 @@
 
   <section class="band" id="library">
     <div class="wrap">
-      <p class="eyebrow">07 — Open data library</p>
+      <p class="eyebrow">07 — Open load profiles</p>
       <div class="section-head">
-        <h2>Open datasets for AI data center research</h2>
-        <p class="sub">Public datasets from other groups, for studies of AI and HPC data center power, workloads and infrastructure. They are listed here so they are easy to find and compare; each one is hosted, licensed and maintained by its own provider. Check its terms before use and cite the provider&rsquo;s paper.</p>
+        <h2>Measured AI data center power from other researchers</h2>
+        <p class="sub">Open load profiles and power measurements of GPU jobs, clusters and whole facilities, from MIT, national laboratories, Google and supercomputing centers. Use them next to our synthetic profiles to calibrate, validate or replay real power. Each is hosted, licensed and maintained by its own provider; check its terms and cite its paper.</p>
       </div>
       <div class="filters">
-        <div class="field"><label for="lType">Kind of data</label><select id="lType"><option value="">All</option></select></div>
-        <div class="field"><label for="lPower">Power or energy data</label><select id="lPower"><option value="">Any</option><option value="measured">Measured power or energy</option><option value="none">Workload only</option><option value="estimate">Estimates</option></select></div>
-        <div class="field lib-q"><label for="lQ">Search</label><input id="lQ" type="search" placeholder="GPU model, site, H100, PUE, LLM…" autocomplete="off"></div>
-        <div class="count" id="libCount" aria-live="polite"></div>
+        <div class="field lib-q"><label for="lpQ">Search</label><input id="lpQ" type="search" placeholder="H100, facility, 100 ms, PUE…" autocomplete="off"></div>
+        <div class="count" id="lpCount" aria-live="polite"></div>
       </div>
-      <div class="lib-list" id="libList"></div>
-      <p class="fine">Know a dataset that belongs here, or maintain one? Send the link to <a href="mailto:sk00082@mix.wvu.edu?subject=AIDC%20open%20data%20library">sk00082@mix.wvu.edu</a>. Last checked: December 2026.</p>
+      <div class="lib-list" id="lpList"><p class="result-empty">Loading the library…</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="beyond">
+    <div class="wrap">
+      <p class="eyebrow">08 — Beyond load profiles</p>
+      <div class="section-head">
+        <h2>Traces, models, benchmarks and event reports</h2>
+        <p class="sub">Not load profiles, but what you need to build, check or apply one: how GPU clusters and LLM services are actually used, the energy of each request, open grid models, official reports of real grid events, and where the sites are.</p>
+      </div>
+      <div class="chips" id="byChips" role="group" aria-label="Kind of resource"></div>
+      <div class="filters">
+        <div class="field lib-q"><label for="byQ">Search</label><input id="byQ" type="search" placeholder="PSCAD, NERC, Alibaba, tokens…" autocomplete="off"></div>
+        <div class="count" id="byCount" aria-live="polite"></div>
+      </div>
+      <div id="byGroups"></div>
+      <p class="fine">Know a dataset, model or report that belongs here, or maintain one? Send the link to <a href="mailto:sk00082@mix.wvu.edu?subject=AIDC%20open%20data%20library">sk00082@mix.wvu.edu</a>. Library last updated: <span id="libUpdated">2026-12-29</span>.</p>
     </div>
   </section>
 
   <section class="band" id="landscape">
     <div class="wrap">
-      <p class="eyebrow">08 — AI data centers and the grid</p>
+      <p class="eyebrow">09 — AI data centers and the grid</p>
       <div class="section-head">
         <h2>Where AI data centers are, and what they do to the grid</h2>
         <p class="sub">A short, dated digest for grid researchers: the largest AI sites now and in the pipeline, the events where data centers left the grid, and the rules being written in response. Figures are as reported by the linked source on the date given. Last updated 29 December 2026.</p>
@@ -658,15 +690,7 @@
       </div>
 
       <h3 class="tl-h">Grid events and new rules</h3>
-      <ol class="tl">
-        <li><time>Jul 10, 2024</time><div><b>~1,500&nbsp;MW of data centers leave the grid in Northern Virginia.</b> A line fault caused six voltage dips; data centers moved to backup power and stayed there. The case our dynamic model is validated against. <a href="https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf" target="_blank" rel="noopener">NERC incident review &#8599;</a></div></li>
-        <li><time>Feb 17, 2025</time><div><b>A second ~1,500&nbsp;MW load transfer</b> in the same Dominion zone. <a href="https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/" target="_blank" rel="noopener">PJM &#8599;</a></div></li>
-        <li><time>Apr 30 – May 4, 2026</time><div><b>NERC posts a reliability guideline</b> on risk mitigation for emerging large loads and issues a Level&nbsp;3 &ldquo;essential actions&rdquo; alert on computational loads, its highest level. <a href="https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf" target="_blank" rel="noopener">Guideline &#8599;</a><a href="https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf" target="_blank" rel="noopener">Alert &#8599;</a></div></li>
-        <li><time>Jul 16, 2026</time><div><b>FERC orders NERC to file mandatory reliability standards</b> for computational loads, and registration criteria, by 31 December 2026. <a href="https://www.ferc.gov/sites/default/files/2026-07/RD26-7-000.pdf" target="_blank" rel="noopener">FERC order RD26-7 &#8599;</a></div></li>
-        <li><time>Jul 22, 2026</time><div><b>~3,800&nbsp;MW transfers to backup, the largest in PJM history.</b> After a 230&nbsp;kV line fault, 2,970&nbsp;MW left first; the resulting high voltage pushed another 1,099&nbsp;MW off a minute later. PJM load fell from 99,984 to 96,205&nbsp;MW. <a href="https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/sos/2026/20260730/20260730-item-06---july-22-dominion-load-transfer-event---presentation.pdf" target="_blank" rel="noopener">PJM presentation &#8599;</a></div></li>
-        <li><time>Aug 1, 2026</time><div><b>ERCOT ride-through requirements for large computational loads take effect</b> (NOGRR&nbsp;282 / NPRR&nbsp;1308, approved by the PUCT in July). <a href="https://www.ercot.com/files/docs/2026/09/17/10-Interconnection-and-Grid-Analysis-Update-REVISED.pdf" target="_blank" rel="noopener">ERCOT &#8599;</a></div></li>
-        <li><time>Oct 21 – Nov 16, 2026</time><div><b>NERC files with FERC:</b> registration criteria for computational-load owners and operators, then three proposed standards, CLO-001-1 (interconnection, studies and modeling), CLO-002-1 (operational data and communications) and CLO-003-1 (protection coordination and disturbance monitoring), with a request for expedited approval. <a href="https://www.publicpower.org/periodical/article/nerc-seeks-ferc-approval-proposed-reliability-standards-tied-integration-computational-loads" target="_blank" rel="noopener">APPA summary &#8599;</a><a href="https://www.nerc.com/standards/reliability-standards-under-development/2026-02-computational-loads" target="_blank" rel="noopener">NERC Project 2026-02 &#8599;</a></div></li>
-      </ol>
+      <ol class="tl" id="tlList"></ol>
 
       <h3 class="tl-h">Follow these for updates</h3>
       <p class="ls-follow">
@@ -682,7 +706,7 @@
 
   <section class="band" id="cite">
     <div class="wrap">
-      <p class="eyebrow">09 — Cite</p>
+      <p class="eyebrow">10 — Cite</p>
       <div class="section-head">
         <h2>Using these profiles</h2>
       </div>
@@ -966,161 +990,49 @@ else { fetch(API_URL.replace(/\/$/, "") + "/health").catch(() => {}); }   // wak
   secs.forEach(s => ob.observe(s));
 })();
 
-// ---------------- Open data library (section 06) ----------------
-// power: "measured" = measured power or energy is in the data; "estimate" = modelled or estimated capacity/energy; "none" = workload only
-const LIB = [
-  {name: "Dataset of Generative AI Workload Power Profiles", by: "National Laboratory of the Rockies (Kestrel HPC), via the Open Energy Data Initiative, 2026",
-   type: "Power telemetry", power: "measured",
-   what: "Power traces of GPU jobs for LLM and image-generation training and inference, varied by workload, dataset and node count, with metadata for each run. Also includes example whole-facility power profiles from a bottom-up data center model.",
-   meta: ["5–10 Hz", "GPU jobs", "CC BY 4.0"],
-   links: [["Dataset", "https://data.openei.org/submissions/8651"], ["Paper", "https://doi.org/10.1016/j.adapen.2026.100320"]]},
-  {name: "MIT Supercloud Dataset", by: "MIT Lincoln Laboratory Supercomputing Center (TX-Gaia), 2021",
-   type: "Power telemetry", power: "measured",
-   what: "Slurm scheduler logs with per-job CPU and GPU time series: GPU power, utilization, memory and temperature, plus node monitoring and file-system logs. GPU partition of 224 nodes with two V100 GPUs each.",
-   meta: ["GPU data at 100 ms", "Feb–Oct 2021", "> 2 TB", "CC BY-NC-ND 4.0"],
-   note: "Free download from the AWS Open Data registry; no AWS account needed.",
-   links: [["Dataset", "https://dcc.mit.edu/data"], ["AWS registry", "https://registry.opendata.aws/dcc/"], ["Paper", "https://doi.org/10.1109/HPEC49654.2021.9622850"]]},
-  {name: "MIT AI Systems Dataset", by: "MIT Lincoln Laboratory, 2026",
-   type: "Power telemetry", power: "measured",
-   what: "Six months from about 300 nodes with two H100 NVL GPUs each in an air-cooled pod, plus a dedicated AI workload run. Per-GPU nvidia-smi readings (power, clocks, temperature, utilization) together with facility data: pod power, aisle temperatures, outside air, total IT power and PUE.",
-   meta: ["H100 NVL", "facility + IT", "2026"],
-   note: "Released under a data use agreement; see the paper for access terms.",
-   links: [["Paper", "https://arxiv.org/abs/2612.12118"], ["MIT Datacenter Challenge", "https://dcc.mit.edu/"]]},
-  {name: "Google PowerData2019 and ClusterData2019", by: "Google, traces from May 2019",
-   type: "Power telemetry", power: "measured",
-   what: "Power use of 57 power domains in Google data centers for May 2019, two of them with a medium-voltage power-plane design. Pairs with the ClusterData2019 Borg workload trace of eight cells over the same month.",
-   meta: ["57 power domains", "May 2019", "BigQuery or CSV", "CC BY"],
-   links: [["Power trace", "https://github.com/google/cluster-data/blob/master/PowerData2019.md"], ["Workload trace", "https://github.com/google/cluster-data/blob/master/ClusterData2019.md"]]},
-  {name: "Summit per-component power and thermal measurements", by: "Oak Ridge Leadership Computing Facility (ORNL), 2022",
-   type: "Power telemetry", power: "measured",
-   what: "Long-term power and temperature of GPUs and CPUs on Summit (27,756 V100 GPUs, up to 13 MW), as 10-second and 1-minute means taken from 1 Hz measurements, over five month-long periods from 2020 onward.",
-   meta: ["10 s and 1 min", "13 MW system", "liquid cooled"],
-   links: [["Dataset (DOI)", "https://doi.org/10.13139/OLCF/1861393"], ["Code", "https://github.com/at-aaims/summit_power_and_thermal_data"]]},
-  {name: "ClusterWise (Summit)", by: "Hugging Face dataset, 2025",
-   type: "Power telemetry", power: "measured",
-   what: "Operational data from Summit: scheduler logs, GPU failure events, CPU and GPU temperatures, DC power of each V100 GPU and Power9 CPU, AC input power of the node power supplies, and node layout.",
-   meta: ["240 GB", "CC BY 4.0"],
-   links: [["Dataset", "https://huggingface.co/datasets/MachaParfait/ClusterWise"]]},
-  {name: "M100 ExaData (Marconi100)", by: "CINECA and University of Bologna, 2023",
-   type: "Power telemetry", power: "measured",
-   what: "Whole-system data from a Top10 supercomputer over two and a half years: node metrics for 980+ nodes (power, temperatures, GPU usage), the liquid-cooling and air-conditioning plant, power supply units, scheduler and job data, alerts and weather.",
-   meta: ["49.9 TB", "2.5 years", "Parquet", "cooling plant included"],
-   links: [["Dataset (part 1)", "https://zenodo.org/records/7588815"], ["Paper", "https://doi.org/10.1038/s41597-023-02174-3"]]},
-  {name: "PM100: job power consumption dataset", by: "University of Bologna, 2023",
-   type: "Power telemetry", power: "measured",
-   what: "231,116 jobs from Marconi100 (May–October 2020), each with its power consumption at node, CPU and memory level. Derived from M100 ExaData.",
-   meta: ["231k jobs", "287 MB Parquet"],
-   links: [["Dataset", "https://zenodo.org/records/10127767"]]},
-  {name: "F-DATA (Fugaku)", by: "University of Bologna and RIKEN, 2024",
-   type: "Power telemetry", power: "measured",
-   what: "About 24 million jobs on Fugaku from March 2021 to April 2024, with duration, exit code, energy, node power and performance metrics. Fugaku is CPU-only, so this suits HPC rather than GPU studies.",
-   meta: ["24M jobs", "2021–2024", "Parquet"],
-   links: [["Dataset", "https://zenodo.org/records/11467483"], ["Paper", "https://doi.org/10.1038/s41597-025-05633-1"]]},
-  {name: "LAST: Lassen job dataset", by: "Lawrence Livermore National Laboratory",
-   type: "Power telemetry", power: "measured",
-   what: "About 1.4 million jobs on the Lassen GPU supercomputer (August 2018 – November 2020) with job, node and job-step allocation and accumulated energy per job.",
-   meta: ["1.4M jobs", "2018–2020"],
-   links: [["Repository", "https://github.com/LLNL/LAST"], ["OSTI record", "https://www.osti.gov/biblio/2446528"]]},
-  {name: "Generic and ML workloads in an HPC datacenter (SURF Lisa)", by: "Chu et al., SURF Lisa cluster, 2024",
-   type: "Power telemetry", power: "measured",
-   what: "Slurm job records (Dec 2021 – Nov 2022) and node metrics every 30 s, including CPU and GPU power and temperature, for a 338-node cluster where about 15 % of nodes have GPUs for ML jobs.",
-   meta: ["30 s", "CC BY 4.0"],
-   links: [["Dataset", "https://zenodo.org/records/13685426"]]},
-  {name: "AcmeTrace (Shanghai AI Laboratory)", by: "Shanghai AI Lab, NSDI '24",
-   type: "GPU cluster workload", power: "measured",
-   what: "Six months (March–August 2023) of LLM development on two A100 clusters with 4,704 GPUs: 880,740 jobs, utilization, and server and GPU power from IPMI.",
-   meta: ["A100", "880k jobs", "80 GB full set"],
-   links: [["Repository", "https://github.com/InternLM/AcmeTrace"]]},
-  {name: "Alibaba GPU cluster traces", by: "Alibaba Cluster Trace Program, 2020–2026",
-   type: "GPU cluster workload", power: "none",
-   what: "Several releases: the 2020 PAI machine-learning trace (6,500+ GPUs, two months), a 2023 heterogeneous-GPU trace, a 2025 recommendation-model serving trace, and a 2026 six-month trace of up to 155,410 GPUs on 37,707 servers.",
-   meta: ["up to 155k GPUs", "jobs, utilization, inventory"],
-   links: [["Repository", "https://github.com/alibaba/clusterdata"]]},
-  {name: "Microsoft Philly traces", by: "Microsoft Research, ATC '19",
-   type: "GPU cluster workload", power: "none",
-   what: "117,325 deep-learning training jobs submitted August–December 2017 on Microsoft's internal multi-tenant GPU clusters, with per-minute utilization of every GPU.",
-   meta: ["117k jobs", "1-min GPU util", "1 GB compressed"],
-   links: [["Repository", "https://github.com/msr-fiddle/philly-traces"]]},
-  {name: "Helios traces (SenseTime)", by: "SenseTime and NTU S-Lab, SC '21",
-   type: "GPU cluster workload", power: "none",
-   what: "Six months of 2020 jobs from four GPU clusters of SenseTime's Helios datacenter, which has over 12,000 GPUs.",
-   meta: ["3.36M jobs", "2020"],
-   links: [["Repository", "https://github.com/S-Lab-System-Group/HeliosData"]]},
-  {name: "Azure LLM inference traces", by: "Microsoft Azure, 2023 and 2024",
-   type: "LLM inference", power: "none",
-   what: "Request arrivals with input and output token counts from Azure LLM inference services: November 2023 (Splitwise, ISCA '24) and May 2024 (DynamoLLM). The same repository has Azure VM and Functions traces.",
-   meta: ["per-request tokens", "2023, 2024"],
-   links: [["Repository", "https://github.com/Azure/AzurePublicDataset"]]},
-  {name: "BurstGPT", by: "Azure OpenAI GPT service workload, 2024",
-   type: "LLM inference", power: "none",
-   what: "Millions of ChatGPT and GPT-4 requests over about four months, with timestamps, token counts, response times and conversation or API mode, including failed requests.",
-   meta: ["per-request tokens and latency", "CC BY 4.0"],
-   links: [["Repository", "https://github.com/HPMLL/BurstGPT"], ["Paper", "https://arxiv.org/abs/2401.17644"]]},
-  {name: "Mooncake trace (Kimi)", by: "Moonshot AI and Tsinghua University, FAST '25",
-   type: "LLM inference", power: "none",
-   what: "Request trace from the Kimi chatbot service as a JSONL file, released with the Mooncake disaggregated serving system.",
-   meta: ["JSONL"],
-   links: [["Repository", "https://github.com/kvcache-ai/Mooncake"]]},
-  {name: "ML.ENERGY Leaderboard and Benchmark", by: "University of Michigan, NeurIPS '25 Datasets & Benchmarks",
-   type: "Energy benchmarks", power: "measured",
-   what: "Measured GPU energy per request for 40 generative-AI model architectures across 6 tasks, on several GPU types and settings. Code and data are open.",
-   meta: ["energy per request", "H100, A100"],
-   links: [["Leaderboard", "https://ml.energy/leaderboard"], ["Paper", "https://arxiv.org/abs/2505.06371"]]},
-  {name: "AI Energy Score", by: "Hugging Face and partners, since 2025",
-   type: "Energy benchmarks", power: "measured",
-   what: "Standardized inference energy ratings for AI models, all measured on NVIDIA H100 GPUs, with a 1–5 star scale. Updated about every six months.",
-   meta: ["H100", "per-task energy"],
-   links: [["Project", "https://huggingface.github.io/AIEnergyScore"]]},
-  {name: "MLPerf Power", by: "MLCommons",
-   type: "Energy benchmarks", power: "measured",
-   what: "System power measured alongside MLPerf Inference and Training results, from edge devices to data-center-scale systems, under one measurement method.",
-   meta: ["system-level power", "since 2021"],
-   links: [["Results", "https://mlcommons.org/benchmarks/inference/"], ["Paper", "https://arxiv.org/abs/2410.12032"]]},
-  {name: "Epoch AI data centers database", by: "Epoch AI, updated regularly",
-   type: "Fleet and facility", power: "estimate",
-   what: "Major AI data centers with timelines of IT power capacity, compute and cost, estimated from satellite imagery, permits and public documents. Downloadable as CSV or ZIP.",
-   meta: ["site-level MW", "CSV", "CC BY"],
-   links: [["Database", "https://epoch.ai/data/data-centers"], ["Documentation", "https://epoch.ai/data/data-centers-documentation"]]},
-  {name: "ICARUS Data Center Dataset (ICARUS-DC)", by: "Johns Hopkins ICARUS initiative (Ralph O'Connor Sustainable Energy Institute, JHU APL), 2025",
-   type: "Fleet and facility", power: "estimate",
-   what: "Cleaned and gap-filled inventory of U.S. data centers, with separate PJM and New York subsets, compiled from NREL, Data Center Map and S&P Global sources to study how data centers affect regional load and electricity prices. Missing values are filled by multiple imputation; some PJM market data are not in the public version.",
-   meta: ["site inventory", "PJM, New York", "CSV", "data CC BY 4.0"],
-   note: "Site-level attributes, not power time series. Code (MIT) rebuilds the cleaned files.",
-   links: [["Repository", "https://github.com/HopkinsICARUS/ICARUS-DC-Dataset"]]},
-  {name: "IM3 Open Source Data Center Atlas", by: "Pacific Northwest National Laboratory",
-   type: "Fleet and facility", power: "none",
-   what: "Locations of existing U.S. data centers derived from OpenStreetMap, as point, building and campus layers mapped to counties, for studying where data center growth concentrates.",
-   meta: ["U.S. locations", "GIS layers"],
-   links: [["OSTI record", "https://www.osti.gov/biblio/2550666"]]},
-  {name: "U.S. Data Center Energy Usage Report", by: "Lawrence Berkeley National Laboratory, 2024 and 2025 update",
-   type: "Fleet and facility", power: "estimate",
-   what: "National estimates of U.S. data center electricity use from 2014, with scenarios to 2028 (2024 report) and 2030 (2025 update), built bottom-up from equipment shipments.",
-   meta: ["national TWh", "scenarios"],
-   links: [["2024 report", "https://doi.org/10.71468/P1WC7Q"], ["2025 update", "https://doi.org/10.71468/P1RP4F"]]},
-];
-(function libraryInit(){
-  const list = document.getElementById("libList"); if (!list) return;
-  const fT = document.getElementById("lType"), fP = document.getElementById("lPower"), fQ = document.getElementById("lQ");
-  const types = [...new Set(LIB.map(d => d.type))];
-  types.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; fT.appendChild(o); });
+// ---------------- Open data library and event timeline ----------------
+// All entries live in aidc/library.json: edit that file to add or change items.
+(async function libraryInit(){
+  const lp = document.getElementById("lpList"), by = document.getElementById("byGroups"); if (!lp || !by) return;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-  const PW = {measured: ["pw", "power / energy measured"], estimate: ["est", "estimated capacity / energy"], none: ["", "workload only"]};
-  function draw(){
-    const t = fT.value, p = fP.value, q = fQ.value.trim().toLowerCase();
-    const rows = LIB.filter(d => (!t || d.type === t) && (!p || d.power === p) &&
-      (!q || [d.name, d.by, d.what, d.type, ...(d.meta || [])].join(" ").toLowerCase().includes(q)));
-    list.innerHTML = rows.map(d => {
-      const pw = PW[d.power];
-      return `<article class="lib"><div class="lib-top"><span class="lib-type">${esc(d.type)}</span></div>
-        <h3>${esc(d.name)}</h3><p class="lib-by">${esc(d.by)}</p><p class="lib-what">${esc(d.what)}</p>
-        <div class="lib-meta"><span class="${pw[0]}">${pw[1]}</span>${(d.meta || []).map(m => `<span>${esc(m)}</span>`).join("")}</div>
-        ${d.note ? `<p class="lib-note">${esc(d.note)}</p>` : ""}
-        <div class="lib-links">${d.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &#8599;</a>`).join("")}</div></article>`;
-    }).join("") || `<p class="result-empty">No dataset matches these filters.</p>`;
-    document.getElementById("libCount").textContent = `${rows.length} of ${LIB.length} datasets`;
-  }
-  [fT, fP].forEach(e => e.addEventListener("change", draw)); fQ.addEventListener("input", draw);
-  draw();
+  const linksHtml = ls => (ls || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &#8599;</a>`).join("");
+  let doc;
+  try { doc = await fetch("aidc/library.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+  catch (e) { lp.innerHTML = by.innerHTML = `<p class="result-empty">The library could not be loaded. Please reload the page.</p>`; return; }
+  const LP = "Load profiles and power telemetry";
+  const LIB = doc.resources || [], INFO = doc.type_info || {};
+  const types = (doc.types || [...new Set(LIB.map(d => d.type))]);
+  const up = document.getElementById("libUpdated"); if (up && doc.updated) up.textContent = doc.updated;
+  const PW = {measured: ["pw", "power / energy measured"], estimate: ["est", "estimated capacity / energy"], none: ["", "workload only"], model: ["mdl", "model / tool"], event: ["evt", "event / rule"]};
+  const card = d => { const pw = PW[d.power] || ["", ""];
+    return `<article class="lib"><h3>${esc(d.name)}</h3><p class="lib-by">${esc(d.by)}</p><p class="lib-what">${esc(d.what)}</p>
+      <div class="lib-meta">${pw[1] ? `<span class="${pw[0]}">${pw[1]}</span>` : ""}${(d.meta || []).map(m => `<span>${esc(m)}</span>`).join("")}</div>
+      ${d.note ? `<p class="lib-note">${esc(d.note)}</p>` : ""}<div class="lib-links">${linksHtml(d.links)}</div></article>`; };
+  const match = (d, q) => !q || [d.name, d.by, d.what, d.type, ...(d.meta || [])].join(" ").toLowerCase().includes(q);
+  // section 07: load profiles
+  const lpQ = document.getElementById("lpQ"), lpRows = LIB.filter(d => d.type === LP);
+  function drawLP(){ const q = lpQ.value.trim().toLowerCase(); const r = lpRows.filter(d => match(d, q));
+    lp.innerHTML = r.map(card).join("") || `<p class="result-empty">Nothing matches.</p>`;
+    document.getElementById("lpCount").textContent = `${r.length} of ${lpRows.length} datasets`; }
+  lpQ.addEventListener("input", drawLP); drawLP();
+  // section 08: everything else, grouped with a banner per kind
+  const others = types.filter(t => t !== LP && LIB.some(d => d.type === t));
+  const chips = document.getElementById("byChips"), byQ = document.getElementById("byQ"); let sel = "";
+  chips.innerHTML = [`<button type="button" class="chip on" data-t="">All</button>`].concat(others.map(t =>
+    `<button type="button" class="chip" data-t="${esc(t)}">${esc((INFO[t] || {}).tag || t)} <span>${LIB.filter(d => d.type === t).length}</span></button>`)).join("");
+  chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; sel = b.dataset.t;
+    chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); drawBy(); });
+  function drawBy(){ const q = byQ.value.trim().toLowerCase(); let n = 0, total = 0;
+    by.innerHTML = others.filter(t => !sel || t === sel).map((t, k) => {
+      const all = LIB.filter(d => d.type === t); total += all.length; const r = all.filter(d => match(d, q)); n += r.length;
+      if (!r.length) return ""; const inf = INFO[t] || {};
+      return `<div class="grp g${others.indexOf(t) % 6}"><div class="grp-banner"><span class="grp-tag">${esc(inf.tag || t)}</span>
+        <h3 class="grp-cap">${esc(inf.caption || t)}</h3><p class="grp-use">${esc(inf.use || "")}</p><span class="grp-kind">${esc(t)} · ${all.length}</span></div>
+        <div class="lib-list">${r.map(card).join("")}</div></div>`; }).join("") || `<p class="result-empty">Nothing matches.</p>`;
+    document.getElementById("byCount").textContent = `${n} of ${sel ? total : LIB.length - lpRows.length} entries`; }
+  byQ.addEventListener("input", drawBy); drawBy();
+  const tl = document.getElementById("tlList");
+  if (tl && doc.events) tl.innerHTML = doc.events.map(e => `<li><time>${esc(e.date)}</time><div><b>${esc(e.title)}</b> ${esc(e.text)} ${linksHtml(e.links)}</div></li>`).join("");
 })();
 
 // Show the link back to the personal site only to visitors who came from it.
