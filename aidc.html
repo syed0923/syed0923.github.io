@@ -317,7 +317,7 @@
           <div class="field" style="margin:16px 0 8px;"><span class="lbl">Output file</span></div>
           <div class="outputs" role="radiogroup" aria-label="Output file">
             <label class="opt"><input type="radio" name="gOut" value="compact" checked><div><b>Standard</b><span>Grid P and Q, IT by workload, cooling, labels (14 columns)</span></div></label>
-            <label class="opt"><input type="radio" name="gOut" value="full"><div><b>Full detail</b><span>Every component, BESS, temperature, chillers on, event flags (30 columns)</span></div></label>
+            <label class="opt"><input type="radio" name="gOut" value="full"><div><b>Full detail</b><span>Every component, BESS, temperature, chillers on, event flags, cooling deficit (31 columns)</span></div></label>
             <label class="opt"><input type="radio" name="gOut" value="hil"><div><b>HIL playback</b><span>P, Q in MW and per unit on facility base, for a real-time simulator</span></div></label>
             <label class="opt"><input type="radio" name="gOut" value="demand"><div><b>Demand schedule</b><span>What each part of the site wants to draw, with no grid events</span></div></label>
           </div>
@@ -328,7 +328,7 @@
 
         <div class="panel" id="resultPanel" aria-live="polite">
           <h3>Result</h3>
-          <div id="resultBody"><p class="result-empty">Your profile will appear here: a plot of grid power, the main numbers, and the download link. Generating 24 hours of a 150 MW site takes about 10 seconds; the first request after a quiet period can take up to a minute while the server starts.</p></div>
+          <div id="resultBody"><p class="result-empty">Your profile will appear here: a plot of grid power, the main numbers, and the download link. Generating 24 hours of a 150 MW site takes about 10&ndash;25 seconds; the first request after a quiet period can take up to a minute while the server starts.</p></div>
         </div>
       </div>
     </div>
@@ -437,7 +437,7 @@
 
 <script>
 /* ---------- settings ---------- */
-const API_URL = "";            // e.g. "https://aidc-api-xxxxx.a.run.app" once deployed
+const API_URL = "https://aidc-api-631582302328.us-east1.run.app";   // private generator API (Google Cloud Run)
 const DATA_DIR = "aidc/data/";
 const DT_CHOICES = [0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60];
 const MAX_ROWS = {compact: 500000, full: 200000, hil: 500000, demand: 500000};
